@@ -136,9 +136,3 @@ No. Because your message lives inside the URL itself rather than on a server, yo
 ## License
 
 Released under the [MIT License](LICENSE) © 2026 [AnoopPushpad](https://github.com/AnoopPushpad).
-
-<div align="center">
-  <p>Like NoDBMsg? <a href="https://www.producthunt.com/products/nodbmsg" target="_blank" rel="noopener"><strong>Upvote us on Product Hunt!</strong></a></p>
-  <p>Built with HTML5, CSS3, Vanilla JavaScript, Web Crypto API &amp; qrcodejs.</p>
-  <p><a href="https://nodbmsg.netlify.app"><strong>nodbmsg.netlify.app</strong></a></p>
-</div>
