@@ -1,5 +1,5 @@
 {
-  "name": "NoDBMsg — Your Message. Your URL. No Database.",
+  "name": "NoDBMsg - Your Message. Your URL. No Database.",
   "short_name": "NoDBMsg",
   "description": "Compress and share text directly inside a URL. Zero database, zero backend, 100% client-side.",
   "start_url": "/",

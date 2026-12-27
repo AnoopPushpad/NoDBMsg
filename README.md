@@ -24,14 +24,14 @@
 
 **NoDBMsg** ([nodbmsg.netlify.app](https://nodbmsg.netlify.app)) is a free, simple, and private way to share text online. Write a message, optionally lock it with a password, and get a shareable link or QR code.
 
-No sign-ups, no accounts, and no servers saving your words—everything happens right inside your browser.
+No sign-ups, no accounts, and no servers saving your wordseverything happens right inside your browser.
 
 ---
 
 ## Screenshots & Demo
 
-| Compose a Message (Light Mode) | Read a Private Message (Dark Mode) |
-| :---: | :---: |
+|                 Compose a Message (Light Mode)                 |             Read a Private Message (Dark Mode)             |
+| :------------------------------------------------------------: | :--------------------------------------------------------: |
 | ![NoDBMsg composer screenshot](assets/screenshot-composer.png) | ![NoDBMsg viewer screenshot](assets/screenshot-viewer.png) |
 
 <p align="center">
@@ -42,10 +42,10 @@ No sign-ups, no accounts, and no servers saving your words—everything happens 
 
 ## How it works
 
-1. **Write your message** — click **Generate URL** (or press `Ctrl+Enter` / `Cmd+Enter`). Your text never leaves your device.
-2. **Add a password (optional)** — lock sensitive notes so only someone with the right password can read them.
-3. **Share your way** — copy the link, send it straight to WhatsApp, Telegram, X, or email, or show a scannable QR code.
-4. **Open anywhere** — the other person just clicks the link to read your note right in their browser. No app needed.
+1. **Write your message** - click **Generate URL** (or press `Ctrl+Enter` / `Cmd+Enter`). Your text never leaves your device.
+2. **Add a password (optional)** - lock sensitive notes so only someone with the right password can read them.
+3. **Share your way** - copy the link, send it straight to WhatsApp, Telegram, X, or email, or show a scannable QR code.
+4. **Open anywhere** - the other person just clicks the link to read your note right in their browser. No app needed.
 
 ---
 
@@ -53,7 +53,7 @@ No sign-ups, no accounts, and no servers saving your words—everything happens 
 
 - **Nothing Saved Anywhere:** By default, your message is never uploaded, stored, or logged on any server.
 - **Optional Password Lock:** Protect private messages with a password right in your browser before sharing.
-- **Optional Link Shortener (`zip1.io`):** Turn long links into short, tidy ones with a click—or pick your own custom name (like `zip1.io/my-note`).
+- **Optional Link Shortener (`zip1.io`):** Turn long links into short, tidy ones with a clickor pick your own custom name (like `zip1.io/my-note`).
 - **One-Click Sharing & QR Codes:** Share your full or shortened link via your device's share menu, copy it in different formats (URL, Markdown, or HTML), or display a QR code for instant phone scanning.
 - **Quick & Clean Design:** Light mode by default with a dark mode toggle, zero ads, and instant notifications when you copy or share.
 - **Safe to Open:** Messages are always displayed as plain, readable text so nothing harmful can run when you open a link.
@@ -71,12 +71,12 @@ No sign-ups, no accounts, and no servers saving your words—everything happens 
 
 ## NoDBMsg vs. Traditional Text-Sharing Sites
 
-| | NoDBMsg | Traditional Sites |
-| :--- | :--- | :--- |
-| **Where your note lives** | Inside the link itself | On someone else's server |
-| **Can the site read your note?** | No—it never touches our server | Usually stored on their servers |
-| **Does the link expire?** | Never | Often deleted after a set time or views |
-| **Account needed?** | No | Often required |
+|                                  | NoDBMsg                       | Traditional Sites                       |
+| :------------------------------- | :---------------------------- | :-------------------------------------- |
+| **Where your note lives**        | Inside the link itself        | On someone else's server                |
+| **Can the site read your note?** | Noit never touches our server | Usually stored on their servers         |
+| **Does the link expire?**        | Never                         | Often deleted after a set time or views |
+| **Account needed?**              | No                            | Often required                          |
 
 ---
 
@@ -92,13 +92,13 @@ No sign-ups, no accounts, and no servers saving your words—everything happens 
 ## FAQ
 
 **Can anyone read my messages on your server?**
-No. There is no database—your message is created, locked, and opened entirely inside your browser.
+No. There is no databaseyour message is created, locked, and opened entirely inside your browser.
 
 **Can I shorten a long link?**
 Yes! Click **Shorten URL** right next to **Copy URL** to get a shorter `zip1.io` link, with an optional box if you'd like a custom name. Just note that shortened links are saved on `zip1.io` so they can redirect.
 
 **Does the person I send it to need an account or app?**
-No—just the link and any modern web browser.
+Nojust the link and any modern web browser.
 
 **Do links expire?**
 No. As long as you have the link, it keeps working.
