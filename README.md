@@ -1,21 +1,20 @@
 <div align="center">
-  <img src="https://nodbmsg.netlify.app/favicon/apple-touch-icon.png" alt="NoDBMsg - Zero-Database Private Text Sharing Logo" width="88" height="88" />
-  <h1>NoDBMsg - Zero-Database, Encrypted Text Sharing</h1>
-  <p><strong>Share private text, notes, and code snippets without a database. Your message lives inside the link itself.</strong></p>
+  <img src="https://nodbmsg.netlify.app/favicon/apple-touch-icon.png" alt="NoDBMsg Logo" width="88" height="88" />
+  <h1>NoDBMsg</h1>
+  <p><strong>Share private notes, messages, and snippets without a database. Your message lives inside the link itself.</strong></p>
 
   <p>
     <a href="https://nodbmsg.netlify.app"><strong>nodbmsg.netlify.app</strong></a> ·
     <a href="#how-it-works">How it works</a> ·
     <a href="#features">Features</a> ·
     <a href="#screenshots--demo">Demo</a> ·
-    <a href="#verify-in-devtools">Verify Privacy</a> ·
     <a href="#faq">FAQ</a>
   </p>
 
   <p>
     <img src="https://img.shields.io/badge/Database-None-16a34a?style=flat-square" alt="No Database" />
-    <img src="https://img.shields.io/badge/Privacy-100%25%20Client--Side-2563eb?style=flat-square" alt="100% Client-Side" />
-    <img src="https://img.shields.io/badge/Encryption-AES--256--GCM-0f172a?style=flat-square" alt="AES-256-GCM Encryption" />
+    <img src="https://img.shields.io/badge/Privacy-100%25%20In--Browser-2563eb?style=flat-square" alt="100% In-Browser" />
+    <img src="https://img.shields.io/badge/Lock-Optional%20Password-0f172a?style=flat-square" alt="Optional Password Protection" />
     <img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" />
     <a href="https://www.producthunt.com/products/nodbmsg" target="_blank" rel="noopener">
       <img src="https://img.shields.io/badge/Product%20Hunt-Upvote%20Us-da552f?style=flat-square&logo=producthunt&logoColor=white" alt="Upvote NoDBMsg on Product Hunt" />
@@ -23,113 +22,96 @@
   </p>
 </div>
 
-**NoDBMsg** ([nodbmsg.netlify.app](https://nodbmsg.netlify.app)) is an open-source, zero-database, client-side text sharing tool designed for privacy and simplicity. Write a note, optionally lock it with a password, and generate a shareable link or QR code—no account, no backend database, and no server storing your words.
+**NoDBMsg** ([nodbmsg.netlify.app](https://nodbmsg.netlify.app)) is a free, simple, and private way to share text online. Write a message, optionally lock it with a password, and get a shareable link or QR code.
 
-Everything happens locally inside your browser using native Web APIs.
+No sign-ups, no accounts, and no servers saving your words—everything happens right inside your browser.
 
 ---
 
 ## Screenshots & Demo
 
-<!-- Replace the placeholders below with your actual screenshots or GIFs stored in assets/ -->
-
-| Composer (Light Mode) | Encrypted Viewer (Dark Mode) |
+| Compose a Message (Light Mode) | Read a Private Message (Dark Mode) |
 | :---: | :---: |
 | ![NoDBMsg composer screenshot](assets/screenshot-composer.png) | ![NoDBMsg viewer screenshot](assets/screenshot-viewer.png) |
 
 <p align="center">
-  <!-- Optional short GIF walkthrough -->
-  <img src="assets/demo.gif" alt="NoDBMsg quick demo GIF (placeholder)" width="720" />
+  <img src="assets/demo.gif" alt="NoDBMsg quick demo GIF" width="720" />
 </p>
 
 ---
 
 ## How it works
 
-1. **Write your message** — press **Generate URL** or **`Ctrl+Enter` / `Cmd+Enter`**. Your text stays completely inside your browser's memory.
-2. **Optional password lock** — protect sensitive text with local **PBKDF2-SHA-256 + AES-256-GCM** encryption via the native Web Crypto API (payload header `0x02`).
-3. **Share the link or QR code** — copy as plain **URL**, **Markdown** (`[NoDBMsg](...)`), or **HTML** (`<a href="...">NoDBMsg</a>`), share directly via the native share sheet, or display a scannable QR code.
-4. **Open on any device** — the recipient's browser decodes (or decrypts) the message locally and displays it safely using `textContent`.
+1. **Write your message** — click **Generate URL** (or press `Ctrl+Enter` / `Cmd+Enter`). Your text never leaves your device.
+2. **Add a password (optional)** — lock sensitive notes so only someone with the right password can read them.
+3. **Share your way** — copy the link, send it straight to WhatsApp, Telegram, X, or email, or show a scannable QR code.
+4. **Open anywhere** — the other person just clicks the link to read your note right in their browser. No app needed.
 
 ---
 
 ## Features
 
-- **Zero Database & Zero Backend:** Nothing is uploaded, stored, or logged on any server by default.
-- **Optional AES-256-GCM Encryption (`0x02`):** Lock messages with a password using built-in browser cryptography (`[0x02][16-byte salt][12-byte IV][ciphertext + tag]`).
-- **Optional URL Shortening (`zip1.io`) + Custom Alias:** Shorten generated links directly from the action bar via a Netlify serverless function (`/.netlify/functions/shorten`) with `ZIP1_API_KEY` kept strictly server-side. Expand **Custom alias (optional)** to request a slug (`[a-zA-Z0-9_-]`, up to 64 characters).
-- **Developer Format Toggle:** Switch the generated output between **URL**, **Markdown** (`[NoDBMsg](...)`), and **HTML** (`<a href="...">NoDBMsg</a>`) with safe attribute escaping and one-click copy.
-- **Keyboard Shortcut & Toast Feedback:** Hit **`Ctrl+Enter`** (Windows/Linux) or **`Cmd+Enter`** (macOS) inside the message box to generate a link immediately, with subtle toast notifications for copy, share, shorten, and error states.
-- **Instant Share Short URL & QR Code:** Share either the full link or the shortened `zip1.io` link via the Web Share API (with desktop fallback menu for WhatsApp, Telegram, X/Twitter, Email, and Copy Link + Message) or generate a scannable QR code.
-- **XSS-Safe Rendering:** Message output strictly uses `textContent`—never `innerHTML`.
-- **Clean, Fast Interface:** Light mode by default, dark mode toggle, no ads, and graceful fallback to `404.html` on corrupted or undecodable links.
-
----
-
-## Verify in DevTools
-
-You can audit NoDBMsg's client-side privacy yourself in seconds:
-
-1. Open your browser's **DevTools → Network** tab.
-2. Type a message, optionally enable **Lock with password**, and click **Generate URL** (or press `Ctrl/Cmd+Enter`) and **Copy URL**.
-3. Confirm **zero outbound network requests** carry your message text.
-4. Only when you explicitly click **Shorten URL** does a single `POST` request fire to `/.netlify/functions/shorten` with the generated link (and optional custom alias).
+- **Nothing Saved Anywhere:** By default, your message is never uploaded, stored, or logged on any server.
+- **Optional Password Lock:** Protect private messages with a password right in your browser before sharing.
+- **Optional Link Shortener (`zip1.io`):** Turn long links into short, tidy ones with a click—or pick your own custom name (like `zip1.io/my-note`).
+- **One-Click Sharing & QR Codes:** Share your full or shortened link via your device's share menu, copy it in different formats (URL, Markdown, or HTML), or display a QR code for instant phone scanning.
+- **Quick & Clean Design:** Light mode by default with a dark mode toggle, zero ads, and instant notifications when you copy or share.
+- **Safe to Open:** Messages are always displayed as plain, readable text so nothing harmful can run when you open a link.
 
 ---
 
 ## Use cases
 
-- **Quick cross-device notes:** Move text, links, or reminders from your laptop to your phone without signing in.
-- **Sharing code snippets:** Send clean, unformatted text or code securely via a single link, Markdown, or HTML snippet.
-- **Password-protected messages:** Share private information through chat or QR code without leaving a copy in a third-party database.
-- **Permanent self-contained links:** Keep text links that never break because of server cleanup or paste expiration.
+- **Send notes between your devices:** Quickly move text, links, or reminders from your laptop to your phone without logging into anything.
+- **Share reminders or instructions:** Send clean text or snippets in a single link that never expires.
+- **Share private info safely:** Lock a message with a password before sending it in a chat or via QR code.
+- **Keep links that last:** Since your message lives inside the link itself, it won't break or disappear due to server cleanups.
 
 ---
 
-## Why NoDBMsg vs. Traditional Pastebins?
+## NoDBMsg vs. Traditional Text-Sharing Sites
 
-| | NoDBMsg | Traditional Pastebins |
+| | NoDBMsg | Traditional Sites |
 | :--- | :--- | :--- |
-| **Where your data lives** | Inside the URL itself | On a server database |
-| **Server access to text** | Never touches a server | Stored or processed remotely |
-| **Link expiration** | Never expires | Auto-deletes after time or views |
-| **Account / Login** | Not required | Often required |
+| **Where your note lives** | Inside the link itself | On someone else's server |
+| **Can the site read your note?** | No—it never touches our server | Usually stored on their servers |
+| **Does the link expire?** | Never | Often deleted after a set time or views |
+| **Account needed?** | No | Often required |
 
 ---
 
-## Good to know (Limitations)
+## Good to know
 
-- **No burn-after-read:** Because there is no database, links cannot be deleted remotely or set to self-destruct after one view.
-- **Link length & optional shortening:** Aim for **2,000 characters or less** for universal compatibility across chat apps, QR codes, and browsers. If you click **Shorten URL**, the generated link (and optional custom alias) is sent to `zip1.io` and saved on their servers for redirection. For strict zero-database privacy, use the full **Copy URL** button instead.
-- **Lost links cannot be recovered:** If you lose a link or forget its password, nobody can retrieve it for you.
-- **Use strong passwords:** Anyone who has a password-locked link can test passwords offline, so always use a strong password for sensitive text.
-
----
-
-## Self-Hosting / Netlify Setup
-
-1. Fork or clone [`AnoopPushpad/NoDBMsg`](https://github.com/AnoopPushpad/NoDBMsg).
-2. Deploy directly to Netlify (zero build step required).
-3. *(Optional)* To enable the **Shorten URL** button and custom aliases, add the environment variable **`ZIP1_API_KEY`** in **Netlify → Site settings → Environment variables**, then redeploy.
+- **No self-destruct / delete button:** Because nothing is saved on a server, links can't be deleted remotely or set to disappear after one view.
+- **Link length & optional shortening:** Longer messages make longer links. For best compatibility across chat apps and QR codes, aim for **under 2,000 characters**. If you use the optional **Shorten URL** button, your link is saved on `zip1.io` so it can redirect properly. For maximum privacy (zero third-party storage), use **Copy URL** instead.
+- **Keep your link and password safe:** If you lose a link or forget its password, nobody can recover it for you.
+- **Use a strong password:** Anyone with a locked link could try guessing simple passwords, so choose a strong one for sensitive info.
 
 ---
 
 ## FAQ
 
-**Can anyone read my messages on the server?**
-No. There is no server-side database or storage—your text is encoded, encrypted, and decoded entirely inside your browser.
+**Can anyone read my messages on your server?**
+No. There is no database—your message is created, locked, and opened entirely inside your browser.
 
-**How does optional password locking work?**
-When **Lock with password** is enabled, your browser derives an encryption key from your password using `PBKDF2-SHA-256` (100,000 iterations) and encrypts the message with `AES-256-GCM` (`0x02` payload header). The password is never included in the URL.
+**Can I shorten a long link?**
+Yes! Click **Shorten URL** right next to **Copy URL** to get a shorter `zip1.io` link, with an optional box if you'd like a custom name. Just note that shortened links are saved on `zip1.io` so they can redirect.
 
-**Can I shorten my NoDBMsg links with a custom alias?**
-Yes—an optional **Shorten URL** button (powered by `zip1.io` via a Netlify Function) sits right next to **Copy URL**, with an optional **Custom alias (optional)** toggle for slugs (`a-z`, `A-Z`, `0-9`, `-`, `_`, up to 64 chars). Note that shortened links are stored on `zip1.io` for redirection.
+**Does the person I send it to need an account or app?**
+No—just the link and any modern web browser.
 
-**What does the recipient need to open a link?**
-Just the link and any modern web browser. No app, extension, or account is required.
+**Do links expire?**
+No. As long as you have the link, it keeps working.
 
-**Does NoDBMsg expire or delete my links?**
-No. Because your message lives inside the URL itself rather than on a server, your link stays valid as long as you keep it.
+---
+
+<details>
+<summary><strong>For Developers: Check Privacy Yourself & Self-Hosting</strong></summary>
+
+- **Verify in your browser:** Open **DevTools → Network**, type a message, and click **Generate URL** or **Copy URL**. You'll see **zero network requests** carrying your text. Only clicking **Shorten URL** sends a request to `zip1.io`.
+- **Self-hosting on Netlify:** Fork [`AnoopPushpad/NoDBMsg`](https://github.com/AnoopPushpad/NoDBMsg) and deploy to Netlify (no build step needed). To enable optional URL shortening, add a `ZIP1_API_KEY` environment variable in **Site settings → Environment variables** and redeploy.
+
+</details>
 
 ---
 
