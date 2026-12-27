@@ -1,0 +1,3752 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NoDBMsg - Share Text via URL | No Database, 100% Client-Side</title>
+    <meta
+      name="description"
+      content="Compress and share text directly inside a URL with NoDBMsg. Zero database, zero backend, no accounts-everything runs 100% privately in your browser."
+    />
+    <meta name="robots" content="index, follow" id="robotsMeta" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f8fafc" id="themeColorMeta" />
+    <link rel="canonical" href="https://nodbmsg.netlify.app/" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/favicon/favicon-16x16.png"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NoDBMsg" />
+    <meta property="og:url" content="https://nodbmsg.netlify.app/" />
+    <meta name="google-site-verification" content="kjgDg3upp3wP_4c0HKYfhO8pmNB7v5WTjFNZlnf83Y8" />
+    <meta
+      property="og:title"
+      content="NoDBMsg - Share Text via URL | No Database"
+    />
+    <meta
+      property="og:description"
+      content="Write or paste any text, compress it in your browser, and share it as a compact URL. Zero database, zero backend, 100% client-side."
+    />
+    <meta
+      property="og:image"
+      content="https://nodbmsg.netlify.app/assets/og-preview.png"
+    />
+    <meta
+      property="og:image:secure_url"
+      content="https://nodbmsg.netlify.app/assets/og-preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="NoDBMsg — Share text directly in a URL with no database"
+    />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="NoDBMsg - Share Text via URL | No Database"
+    />
+    <meta
+      name="twitter:description"
+      content="Write or paste any text, compress it in your browser, and share it as a compact URL. Zero database, zero backend, 100% client-side."
+    />
+    <meta
+      name="twitter:image"
+      content="https://nodbmsg.netlify.app/assets/og-preview.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="NoDBMsg — Share text directly in a URL with no database"
+    />
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "NoDBMsg",
+        "url": "https://nodbmsg.netlify.app/",
+        "description": "Zero-database, client-side URL-based text sharing tool with optional AES-256-GCM password encryption and QR codes.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "author": {
+          "@type": "Person",
+          "name": "AnoopPushpad",
+          "url": "https://github.com/AnoopPushpad"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="02924383-b7f1-4824-a230-f9ffbf86ac30"
+    ></script>
+
+    <!-- Prevent flash of wrong theme before first paint (always default to light mode) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("nodbmsg-theme");
+          var theme = saved === "dark" ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          var meta = document.getElementById("themeColorMeta");
+          if (meta)
+            meta.setAttribute(
+              "content",
+              theme === "dark" ? "#0b1120" : "#f8fafc",
+            );
+        } catch (_) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <!-- Lightweight client-side QR Code library (runs locally in browser; no-referrer prevents sending URL paths) -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+      defer
+      referrerpolicy="no-referrer"
+    ></script>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-muted: #f1f5f9;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-subtle: #64748b;
+        --border: #e2e8f0;
+        --primary: #2563eb;
+        --primary-hover: #1d4ed8;
+        --primary-soft: #eff6ff;
+        --success: #059669;
+        --success-soft: #ecfdf5;
+        --warning: #b45309;
+        --warning-soft: #fffbeb;
+        --warning-border: #fde68a;
+        --danger: #dc2626;
+        --danger-soft: #fef2f2;
+        --danger-border: #fecaca;
+        --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+        --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+        --radius: 14px;
+        --font-sans:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Devanagari",
+          sans-serif;
+        --font-mono:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", monospace;
+      }
+
+      [data-theme="dark"] {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-muted: #1e293b;
+        --text: #f1f5f9;
+        --text-muted: #cbd5e1;
+        --text-subtle: #94a3b8;
+        --border: #1e293b;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-soft: rgba(59, 130, 246, 0.14);
+        --success: #34d399;
+        --success-soft: rgba(52, 211, 153, 0.12);
+        --warning: #fbbf24;
+        --warning-soft: rgba(251, 191, 36, 0.12);
+        --warning-border: rgba(251, 191, 36, 0.3);
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.12);
+        --danger-border: rgba(248, 113, 113, 0.3);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+
+      /* Header */
+      header {
+        padding: 1.1rem 0;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        text-decoration: none;
+        color: var(--text);
+        cursor: pointer;
+        min-width: 0;
+      }
+
+      .brand:focus-visible,
+      button:focus-visible,
+      .btn:focus-visible,
+      .url-preview:focus-visible,
+      textarea:focus-visible,
+      footer a:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+
+      .logo-mark {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      }
+
+      .logo-mark img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      .brand-text {
+        min-width: 0;
+      }
+
+      .brand-text h1 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-text p {
+        font-size: 0.75rem;
+        color: var(--text-subtle);
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+      }
+
+      /* Buttons */
+      button,
+      .btn {
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        padding: 0.6rem 1rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease,
+          color 0.15s ease,
+          transform 0.1s ease;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      button:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--primary-hover);
+      }
+
+      .btn-primary:disabled,
+      .btn-secondary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .btn-secondary {
+        background: var(--surface-muted);
+        color: var(--text);
+        border-color: var(--border);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        border-color: var(--text-subtle);
+      }
+
+      .btn-success {
+        background: var(--success-soft);
+        color: var(--success);
+        border-color: var(--success);
+      }
+
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border-radius: 10px;
+        background: var(--surface-muted);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .icon-btn:hover {
+        border-color: var(--text-subtle);
+      }
+
+      .icon-btn svg {
+        width: 18px;
+        height: 18px;
+        display: block;
+      }
+
+      [data-theme="dark"] .icon-moon {
+        display: none;
+      }
+
+      [data-theme="light"] .icon-sun,
+      :root:not([data-theme="dark"]) .icon-sun {
+        display: none;
+      }
+
+      /* Main */
+      main {
+        flex: 1;
+        padding: 2rem 0 3.5rem;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* Card */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-md);
+        padding: 1.5rem;
+      }
+
+      /* Sender View */
+      .hero {
+        text-align: center;
+        margin-bottom: 1.75rem;
+      }
+
+      .hero h2 {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-bottom: 0.45rem;
+      }
+
+      .hero p {
+        color: var(--text-muted);
+        font-size: 0.98rem;
+        max-width: 560px;
+        margin: 0 auto;
+      }
+
+      .editor-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .mode-badge {
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--text-subtle);
+      }
+
+      textarea#messageInput {
+        width: 100%;
+        min-height: 240px;
+        resize: vertical;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem;
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        line-height: 1.65;
+        color: var(--text);
+        background: var(--bg);
+        outline: none;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      textarea#messageInput:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--primary-soft);
+      }
+
+      /* Live Cross-Platform URL Limit Meter */
+      .limit-meter {
+        margin-top: 0.85rem;
+        padding: 0.75rem 0.9rem;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+      }
+
+      .limit-meter-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        font-size: 0.8rem;
+        margin-bottom: 0.45rem;
+      }
+
+      .limit-status {
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .limit-status.ok {
+        color: var(--success);
+      }
+
+      .limit-status.warn {
+        color: var(--warning);
+      }
+
+      .limit-status.over {
+        color: var(--danger);
+      }
+
+      .limit-numbers {
+        color: var(--text-subtle);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .limit-numbers strong {
+        color: var(--text);
+      }
+
+      .limit-bar-track {
+        width: 100%;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--surface-muted);
+        overflow: hidden;
+      }
+
+      .limit-bar-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: var(--success);
+        transition:
+          width 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .limit-bar-fill.warn {
+        background: var(--warning);
+      }
+
+      .limit-bar-fill.over {
+        background: var(--danger);
+      }
+
+      .limit-footnote {
+        margin-top: 0.4rem;
+        font-size: 0.74rem;
+        color: var(--text-subtle);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+
+      .editor-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-top: 0.85rem;
+      }
+
+      .counts {
+        font-size: 0.83rem;
+        color: var(--text-subtle);
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .counts strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .editor-actions {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+
+      /* Alert banners */
+      .alert {
+        border-radius: 10px;
+        padding: 0.85rem 1rem;
+        font-size: 0.88rem;
+        margin-top: 1rem;
+        border: 1px solid transparent;
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+        line-height: 1.5;
+      }
+
+      .alert-warning {
+        background: var(--warning-soft);
+        border-color: var(--warning-border);
+        color: var(--warning);
+      }
+
+      .alert-danger {
+        background: var(--danger-soft);
+        border-color: var(--danger-border);
+        color: var(--danger);
+      }
+
+      /* Result Section */
+      #resultSection {
+        margin-top: 1.5rem;
+      }
+
+      .url-box {
+        display: flex;
+        gap: 0.5rem;
+        align-items: stretch;
+        margin-top: 0.65rem;
+      }
+
+      .url-box-actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-shrink: 0;
+        flex-wrap: wrap;
+      }
+
+      .short-url-box {
+        display: flex;
+        gap: 0.5rem;
+        align-items: stretch;
+        margin-top: 0.75rem;
+      }
+
+      .short-url-actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-shrink: 0;
+        flex-wrap: wrap;
+      }
+
+      .short-url-link {
+        flex: 1;
+        min-width: 0;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        background: var(--primary-soft);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.65rem 0.9rem;
+        color: var(--primary);
+        text-decoration: none;
+        overflow-x: auto;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+      }
+
+      .short-url-link:hover {
+        text-decoration: underline;
+      }
+
+      .shorten-disclosure {
+        margin-top: 0.6rem;
+        font-size: 0.78rem;
+        color: var(--text-subtle);
+        line-height: 1.45;
+      }
+
+      /* Custom alias collapsible toggle */
+      .alias-details {
+        margin-top: 0.65rem;
+      }
+
+      .alias-details summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+      }
+
+      .alias-details summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .alias-details summary::before {
+        content: "▸";
+        font-size: 0.72rem;
+        transition: transform 0.15s ease;
+      }
+
+      .alias-details[open] summary::before {
+        transform: rotate(90deg);
+      }
+
+      .alias-details summary:hover {
+        color: var(--text);
+      }
+
+      .alias-row {
+        margin-top: 0.45rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .alias-input {
+        width: 100%;
+        max-width: 260px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.45rem 0.75rem;
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        color: var(--text);
+        background: var(--bg);
+        outline: none;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .alias-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--primary-soft);
+      }
+
+      .alias-hint {
+        font-size: 0.74rem;
+        color: var(--text-subtle);
+      }
+
+      /* Output format toggle (URL | Markdown | HTML) */
+      .result-header-right {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+      }
+
+      .format-toggle {
+        display: inline-flex;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg);
+        padding: 2px;
+        gap: 2px;
+      }
+
+      .format-btn {
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 0.25rem 0.55rem;
+        border-radius: 6px;
+        border: none;
+        background: transparent;
+        color: var(--text-subtle);
+        cursor: pointer;
+      }
+
+      .format-btn:hover {
+        color: var(--text);
+      }
+
+      .format-btn[aria-pressed="true"] {
+        background: var(--primary);
+        color: #ffffff;
+      }
+
+      /* DevTools Audit & FAQ collapsible sections */
+      .audit-details,
+      .faq-section {
+        margin-top: 1rem;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 0.9rem 1.2rem;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+
+      .audit-details summary {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .audit-details summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .audit-details summary::after {
+        content: "+";
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-subtle);
+      }
+
+      .audit-details[open] summary::after {
+        content: "−";
+      }
+
+      .audit-body {
+        margin-top: 0.65rem;
+        padding-top: 0.65rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .audit-body ol {
+        padding-left: 1.2rem;
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .audit-body code {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        background: var(--surface-muted);
+        padding: 0.08rem 0.35rem;
+        border-radius: 5px;
+        color: var(--text);
+      }
+
+      .faq-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text);
+        margin-bottom: 0.55rem;
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      .faq-item {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg);
+        padding: 0.65rem 0.85rem;
+      }
+
+      .faq-item summary {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item summary::after {
+        content: "+";
+        color: var(--text-subtle);
+        font-weight: 600;
+      }
+
+      .faq-item[open] summary::after {
+        content: "−";
+      }
+
+      .faq-item p {
+        margin-top: 0.45rem;
+        font-size: 0.83rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+
+      .faq-item code {
+        font-family: var(--font-mono);
+        font-size: 0.77rem;
+        background: var(--surface-muted);
+        padding: 0.08rem 0.32rem;
+        border-radius: 5px;
+        color: var(--text);
+      }
+
+      /* Keyboard hint */
+      .shortcut-hint {
+        font-size: 0.74rem;
+        color: var(--text-subtle);
+      }
+
+      /* Non-intrusive Toast Notification */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 1.25rem;
+        transform: translateX(-50%) translateY(14px);
+        z-index: 200;
+        max-width: min(92vw, 420px);
+        padding: 0.6rem 1rem;
+        border-radius: 10px;
+        background: var(--text);
+        color: var(--bg);
+        font-size: 0.85rem;
+        font-weight: 600;
+        box-shadow: var(--shadow-md);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.18s ease,
+          transform 0.18s ease;
+        text-align: center;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .toast.toast-error {
+        background: var(--danger);
+        color: #ffffff;
+      }
+
+      .toast.toast-success {
+        background: var(--success);
+        color: #ffffff;
+      }
+
+      @media (max-width: 600px) {
+        .short-url-box {
+          flex-direction: column;
+        }
+
+        .short-url-actions button {
+          flex: 1;
+        }
+      }
+
+      .btn-icon {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+      }
+
+      /* Fallback Share Menu Popover */
+      .share-menu {
+        position: fixed;
+        z-index: 100;
+        min-width: 215px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow-md);
+        padding: 0.35rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+
+      .share-menu-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 8px;
+        border: none;
+        background: transparent;
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        text-align: left;
+        transition:
+          background-color 0.12s ease,
+          color 0.12s ease;
+      }
+
+      .share-menu-item:hover {
+        background: var(--surface-muted);
+        color: var(--text);
+      }
+
+      .share-menu-item:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: -2px;
+      }
+
+      .share-menu-item.btn-success {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+
+      .share-menu-divider {
+        height: 1px;
+        background: var(--border);
+        margin: 0.2rem 0.35rem;
+      }
+
+      .share-menu-item svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        color: var(--text-subtle);
+      }
+
+      .url-preview {
+        flex: 1;
+        min-width: 0;
+        font-family: var(--font-mono);
+        font-size: 0.83rem;
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.7rem 0.9rem;
+        color: var(--text);
+        overflow-x: auto;
+        white-space: nowrap;
+        user-select: all;
+        display: flex;
+        align-items: center;
+      }
+
+      .result-footer-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1rem;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .result-btn-group {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .result-hint {
+        font-size: 0.8rem;
+        color: var(--text-subtle);
+      }
+
+      .qr-container {
+        margin-top: 1.25rem;
+        padding: 1.25rem;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
+        color: #0f172a;
+      }
+
+      .qr-wrapper {
+        text-align: center;
+      }
+
+      .qr-caption {
+        font-size: 0.8rem;
+        color: #475569;
+      }
+
+      .qr-note {
+        font-size: 0.82rem;
+        color: var(--warning);
+        margin-top: 0.65rem;
+      }
+
+      /* Viewer View (Shared Message) */
+      .viewer-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-bottom: 1rem;
+        margin-bottom: 1.25rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .viewer-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .viewer-heading {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-subtle);
+      }
+
+      .viewer-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      /* Plain readable webpage text (never a textarea, input, or editable control) */
+      #sharedMessageContent {
+        font-family: var(--font-sans);
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: var(--text);
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        user-select: text;
+        -webkit-user-select: text;
+        min-height: 60px;
+      }
+
+      /* Privacy & Disclaimers */
+      .privacy-note {
+        margin-top: 1.5rem;
+        padding: 1.05rem 1.25rem;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 0.84rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+
+      .privacy-note-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text);
+        margin-bottom: 0.55rem;
+      }
+
+      .privacy-list {
+        list-style: none;
+        display: grid;
+        gap: 0.45rem;
+      }
+
+      .privacy-list li {
+        padding-left: 0.9rem;
+        position: relative;
+      }
+
+      .privacy-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.6em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--primary);
+      }
+
+      .privacy-note strong {
+        color: var(--text);
+      }
+
+      .privacy-note code {
+        font-family: var(--font-mono);
+        font-size: 0.79rem;
+        background: var(--surface-muted);
+        padding: 0.1rem 0.35rem;
+        border-radius: 5px;
+        color: var(--text);
+      }
+
+      /* Optional password lock & unlock UI */
+      .lock-controls {
+        margin-top: 0.75rem;
+      }
+
+      .lock-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .lock-toggle input[type="checkbox"] {
+        width: 15px;
+        height: 15px;
+        accent-color: var(--primary);
+        cursor: pointer;
+      }
+
+      .password-field-wrap {
+        margin-top: 0.5rem;
+        max-width: 340px;
+      }
+
+      .password-field {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .password-field input {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.55rem 2.5rem 0.55rem 0.8rem;
+        font-family: inherit;
+        font-size: 0.9rem;
+        color: var(--text);
+        background: var(--bg);
+        outline: none;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .password-field input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--primary-soft);
+      }
+
+      .pw-eye-btn {
+        position: absolute;
+        right: 0.35rem;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border: none;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--text-subtle);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+
+      .pw-eye-btn:hover {
+        color: var(--text);
+        background: var(--surface-muted);
+      }
+
+      .pw-eye-btn svg {
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
+
+      .pw-eye-btn .eye-off {
+        display: none;
+      }
+
+      .pw-eye-btn[aria-pressed="true"] .eye-on {
+        display: none;
+      }
+
+      .pw-eye-btn[aria-pressed="true"] .eye-off {
+        display: block;
+      }
+
+      .unlock-box {
+        max-width: 360px;
+        margin: 1rem auto;
+        padding: 1.5rem 0.5rem;
+        text-align: center;
+      }
+
+      .unlock-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .unlock-title svg {
+        width: 18px;
+        height: 18px;
+        color: var(--primary);
+      }
+
+      .unlock-form {
+        display: flex;
+        gap: 0.5rem;
+        align-items: stretch;
+      }
+
+      .unlock-form .password-field {
+        flex: 1;
+        min-width: 0;
+      }
+
+      @media (max-width: 600px) {
+        .password-field-wrap {
+          max-width: none;
+        }
+
+        .unlock-form {
+          flex-direction: column;
+        }
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 1.25rem 0;
+        text-align: center;
+        font-size: 0.82rem;
+        color: var(--text-subtle);
+      }
+
+      footer a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      footer a:hover {
+        color: var(--primary);
+        text-decoration: underline;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 0 1rem;
+        }
+
+        main {
+          padding: 1.5rem 0 2.75rem;
+        }
+
+        .card {
+          padding: 1.1rem;
+        }
+
+        .url-box {
+          flex-direction: column;
+        }
+
+        .url-box-actions button {
+          flex: 1;
+        }
+
+        .editor-meta {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .editor-actions {
+          width: 100%;
+        }
+
+        .editor-actions button {
+          flex: 1;
+        }
+
+        .viewer-toolbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .viewer-actions {
+          width: 100%;
+        }
+
+        .viewer-actions button {
+          flex: 1;
+        }
+
+        .result-footer-actions {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .brand-text p {
+          display: none;
+        }
+
+        #newNoteBtn {
+          padding: 0.5rem 0.75rem;
+          font-size: 0.82rem;
+        }
+      }
+
+      .header-share-btn {
+        height: 38px;
+        padding: 0 0.75rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border-radius: 10px;
+        background: var(--surface-muted);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .header-share-btn:hover {
+        border-color: var(--text-subtle);
+      }
+
+      .header-share-btn svg {
+        width: 16px;
+        height: 16px;
+        display: block;
+        flex-shrink: 0;
+      }
+
+      @media (max-width: 420px) {
+        .header-share-btn {
+          width: 38px;
+          padding: 0;
+        }
+
+        .header-share-btn span {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="container header-inner">
+        <a class="brand" id="homeLink" href="/" aria-label="NoDBMsg Home">
+          <div class="logo-mark" aria-hidden="true">
+            <img
+              src="/favicon/favicon-32x32.png"
+              alt=""
+              width="32"
+              height="32"
+            />
+          </div>
+          <div class="brand-text">
+            <h1>NoDBMsg</h1>
+            <p>Your Message. Your URL. No Database.</p>
+          </div>
+        </a>
+        <div class="header-actions">
+          <button id="newNoteBtn" class="btn-secondary hidden" type="button">
+            + New NoDBMsg
+          </button>
+          <button
+            id="shareSiteBtn"
+            class="header-share-btn"
+            type="button"
+            title="Share NoDBMsg"
+            aria-label="Share NoDBMsg"
+            aria-haspopup="menu"
+            aria-expanded="false"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>Share</span>
+          </button>
+          <button
+            id="themeToggle"
+            class="icon-btn"
+            type="button"
+            title="Toggle light or dark theme"
+            aria-label="Toggle light or dark theme"
+          >
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- ==================== SENDER VIEW ==================== -->
+      <section id="senderView">
+        <div class="hero">
+          <h2>Your Message. Your URL. No Database.</h2>
+          <p>
+            Write or paste any message below. Your browser compresses it right
+            into the link with zero backend, zero accounts, and no server
+            storing your words.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="editor-label">
+            <label for="messageInput">Your message</label>
+            <span id="modeBadge" class="mode-badge"
+              >Client-side DEFLATE + URL-safe Base64</span
+            >
+          </div>
+          <textarea
+            id="messageInput"
+            placeholder="Paste or type your message here... Supports English, Hindi, Unicode, emojis, line breaks, and long text."
+            spellcheck="true"
+          ></textarea>
+
+          <!-- Live Cross-Platform URL Limit Meter -->
+          <div class="limit-meter" aria-live="polite">
+            <div class="limit-meter-top">
+              <span id="limitStatus" class="limit-status ok"
+                >All-platform safe</span
+              >
+              <span class="limit-numbers">
+                URL size: <strong id="liveUrlLen">0</strong> /
+                <strong>2,000</strong> safe chars
+              </span>
+            </div>
+            <div class="limit-bar-track">
+              <div id="limitBarFill" class="limit-bar-fill"></div>
+            </div>
+            <div class="limit-footnote">
+              <span
+                >Universal safe target (browsers, apps &amp; QR codes):
+                <strong>2,000 chars</strong></span
+              >
+            </div>
+          </div>
+
+          <div class="lock-controls">
+            <label class="lock-toggle" for="lockToggle">
+              <input type="checkbox" id="lockToggle" />
+              <span>Lock with password</span>
+            </label>
+            <div id="passwordFieldWrap" class="password-field-wrap hidden">
+              <div class="password-field">
+                <input
+                  id="passwordInput"
+                  type="password"
+                  placeholder="Enter password"
+                  autocomplete="new-password"
+                  aria-label="Password"
+                />
+                <button
+                  id="togglePasswordBtn"
+                  class="pw-eye-btn"
+                  type="button"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg
+                    class="eye-on"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                    ></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <svg
+                    class="eye-off"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"
+                    ></path>
+                    <path
+                      d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"
+                    ></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-meta">
+            <div class="counts">
+              <span>Characters: <strong id="inputCharCount">0</strong></span>
+              <span>Words: <strong id="inputWordCount">0</strong></span>
+              <span class="shortcut-hint">Ctrl/Cmd + Enter to generate</span>
+            </div>
+            <div class="editor-actions">
+              <button id="clearBtn" class="btn-secondary" type="button">
+                Clear
+              </button>
+              <button id="generateBtn" class="btn-primary" type="button">
+                Generate URL
+              </button>
+              <button
+                id="copyUrlInlineBtn"
+                class="btn-secondary hidden"
+                type="button"
+              >
+                Copy URL
+              </button>
+              <button
+                id="shortenUrlBtn"
+                class="btn-secondary"
+                type="button"
+                disabled
+              >
+                Shorten URL
+              </button>
+              <button
+                id="shareInlineBtn"
+                class="btn-secondary hidden"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded="false"
+              >
+                <svg
+                  class="btn-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
+
+          <details id="aliasDetails" class="alias-details">
+            <summary>Custom alias (optional)</summary>
+            <div class="alias-row">
+              <input
+                id="aliasInput"
+                class="alias-input"
+                type="text"
+                placeholder="e.g., my-note"
+                maxlength="64"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Custom short URL alias"
+              />
+              <span class="alias-hint">Letters, numbers, - and _ (max 64)</span>
+            </div>
+          </details>
+
+          <div id="shortUrlBox" class="short-url-box hidden">
+            <a
+              id="shortUrlLink"
+              class="short-url-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            ></a>
+            <div class="short-url-actions">
+              <button id="copyShortUrlBtn" class="btn-secondary" type="button">
+                Copy Short URL
+              </button>
+              <button
+                id="shareShortUrlBtn"
+                class="btn-secondary"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                disabled
+              >
+                <svg
+                  class="btn-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span>Share Short URL</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="shortenError"
+            class="alert alert-danger hidden"
+            role="alert"
+          ></div>
+
+          <p class="shorten-disclosure">
+            Optional: Shortening sends your generated link to zip1.io, where it
+            is saved on their servers for redirection. For strict zero-database
+            privacy, use the full Copy URL instead.
+          </p>
+
+          <div
+            id="senderError"
+            class="alert alert-danger hidden"
+            role="alert"
+          ></div>
+        </div>
+
+        <!-- Generated URL -->
+        <div id="resultSection" class="card hidden">
+          <div class="editor-label" style="margin-bottom: 0.25rem">
+            <span>Shareable URL</span>
+            <div class="result-header-right">
+              <div
+                class="format-toggle"
+                role="group"
+                aria-label="Copy output format"
+              >
+                <button
+                  type="button"
+                  class="format-btn"
+                  data-format="url"
+                  aria-pressed="true"
+                >
+                  URL
+                </button>
+                <button
+                  type="button"
+                  class="format-btn"
+                  data-format="markdown"
+                  aria-pressed="false"
+                >
+                  Markdown
+                </button>
+                <button
+                  type="button"
+                  class="format-btn"
+                  data-format="html"
+                  aria-pressed="false"
+                >
+                  HTML
+                </button>
+              </div>
+              <span
+                id="urlLengthBadge"
+                style="font-weight: 600; font-variant-numeric: tabular-nums"
+              ></span>
+            </div>
+          </div>
+
+          <div class="url-box">
+            <div
+              id="generatedUrlPreview"
+              class="url-preview"
+              tabindex="0"
+            ></div>
+            <div class="url-box-actions">
+              <button id="copyUrlBtn" class="btn-primary" type="button">
+                Copy URL
+              </button>
+              <button
+                id="shareResultBtn"
+                class="btn-secondary"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded="false"
+              >
+                <svg
+                  class="btn-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="urlLengthWarning"
+            class="alert alert-warning hidden"
+            role="status"
+          ></div>
+
+          <div class="result-footer-actions">
+            <div class="result-btn-group">
+              <button id="openPreviewBtn" class="btn-secondary" type="button">
+                Open Message View
+              </button>
+              <button id="toggleQrBtn" class="btn-secondary" type="button">
+                Show QR Code
+              </button>
+            </div>
+            <span class="result-hint"
+              >Anyone with this URL can read the message.</span
+            >
+          </div>
+
+          <div id="qrWrapper" class="qr-wrapper hidden">
+            <div class="qr-container">
+              <div id="qrcode"></div>
+              <div class="qr-caption">Scan to open this NoDBMsg URL</div>
+            </div>
+            <div id="qrNote" class="qr-note hidden" role="status"></div>
+          </div>
+        </div>
+
+        <div class="privacy-note" aria-label="Privacy, security, and limits">
+          <div class="privacy-note-title">Privacy, Security &amp; Limits</div>
+          <ul class="privacy-list">
+            <li>
+              <strong>No saving by default:</strong> Everything runs in your
+              browser and nothing is saved on our servers. Only the optional
+              Shorten URL button sends your generated link to zip1.io.
+            </li>
+            <li>
+              <strong>Not private/locked:</strong> Links are not encrypted.
+              Anyone with the link can read it, so don't share passwords or
+              secrets.
+            </li>
+            <li>
+              <strong>Keep it short:</strong> Aim for
+              <strong>2,000 characters or less</strong> so chat apps, QR codes,
+              and browsers don't cut off the link.
+            </li>
+            <li>
+              <strong>Local vs. online:</strong> Links made from a local file
+              only open on your device. Links on
+              <a href="https://nodbmsg.netlify.app/" style="color: inherit"
+                >nodbmsg.netlify.app</a
+              >
+              can be opened by anyone.
+            </li>
+          </ul>
+        </div>
+
+        <details class="audit-details">
+          <summary>Verify in DevTools</summary>
+          <div class="audit-body">
+            <ol>
+              <li>
+                Open your browser's <strong>DevTools → Network</strong> tab.
+              </li>
+              <li>
+                Type a message (optionally enable
+                <strong>Lock with password</strong>) and click
+                <strong>Generate URL</strong> or <strong>Copy URL</strong>.
+              </li>
+              <li>
+                Confirm <strong>zero outbound requests</strong> carry your
+                message text—encoding and encryption run 100% locally in your
+                browser.
+              </li>
+              <li>
+                Only when you explicitly click <strong>Shorten URL</strong> does
+                a request go to <code>/.netlify/functions/shorten</code>.
+              </li>
+            </ol>
+          </div>
+        </details>
+
+        <section class="faq-section" id="faqSection" aria-labelledby="faqTitle">
+          <div id="faqTitle" class="faq-title">FAQ</div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>How does client-side AES-256-GCM encryption work?</summary>
+              <p>
+                When you check <strong>Lock with password</strong>, your browser
+                uses the built-in Web Crypto API (<code>PBKDF2-SHA-256</code>
+                with 100,000 iterations and <code>AES-256-GCM</code>) to encrypt
+                the compressed payload under header byte <code>0x02</code>. Each
+                link gets a random 16-byte salt and 12-byte IV, and the password
+                is never placed in the URL.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How is NoDBMsg different from a pastebin?</summary>
+              <p>
+                Traditional pastebins store your text in a database where it can
+                expire, be deleted, or be read by the server. NoDBMsg puts the
+                message inside the URL itself, so links require no account,
+                never hit a database, and stay valid as long as you keep them.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>What are the URL length limits?</summary>
+              <p>
+                Aim for <strong>2,000 characters or fewer</strong> for reliable
+                sharing across browsers, messaging apps, and QR codes. Modern
+                HTTP servers typically accept up to ~8,000 bytes, though very
+                long links may be cut off by chat clients or scanners.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>What is the privacy trade-off of zip1.io shortening?</summary>
+              <p>
+                Shortening is completely optional. When you click
+                <strong>Shorten URL</strong>, the generated link (and optional
+                custom alias) is sent via a Netlify function to
+                <code>zip1.io</code>, where it is saved for redirection. If you
+                want strict zero-database privacy, use the full
+                <strong>Copy URL</strong> button instead.
+              </p>
+            </details>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================== RECIPIENT / VIEWER VIEW ==================== -->
+      <section id="viewerView" class="hidden">
+        <div class="card">
+          <div id="viewerToolbar" class="viewer-toolbar">
+            <div class="viewer-meta">
+              <span class="viewer-heading">Shared Message</span>
+              <div class="counts">
+                <span>Characters: <strong id="viewerCharCount">0</strong></span>
+                <span>Words: <strong id="viewerWordCount">0</strong></span>
+              </div>
+            </div>
+            <div class="viewer-actions">
+              <button id="copyTextBtn" class="btn-secondary" type="button">
+                Copy Message
+              </button>
+              <button
+                id="shareViewerBtn"
+                class="btn-secondary"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded="false"
+              >
+                <svg
+                  class="btn-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span>Share</span>
+              </button>
+              <button id="downloadTxtBtn" class="btn-primary" type="button">
+                Download TXT
+              </button>
+            </div>
+          </div>
+
+          <div id="unlockBox" class="unlock-box hidden">
+            <div class="unlock-title">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Password required</span>
+            </div>
+            <form id="unlockForm" class="unlock-form">
+              <div class="password-field">
+                <input
+                  id="unlockPasswordInput"
+                  type="password"
+                  placeholder="Enter password"
+                  autocomplete="current-password"
+                  aria-label="Password"
+                />
+                <button
+                  id="toggleUnlockPasswordBtn"
+                  class="pw-eye-btn"
+                  type="button"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg
+                    class="eye-on"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                    ></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <svg
+                    class="eye-off"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"
+                    ></path>
+                    <path
+                      d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"
+                    ></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                  </svg>
+                </button>
+              </div>
+              <button id="unlockBtn" class="btn-primary" type="submit">
+                Unlock
+              </button>
+            </form>
+          </div>
+
+          <div
+            id="viewerError"
+            class="alert alert-danger hidden"
+            role="alert"
+          ></div>
+
+          <!-- Read-only normal webpage text, rendered strictly with textContent -->
+          <article
+            id="sharedMessageContent"
+            aria-label="Shared message"
+          ></article>
+        </div>
+
+        <div
+          class="privacy-note"
+          aria-label="Viewer privacy and security notice"
+        >
+          <div class="privacy-note-title">About This Message</div>
+          <ul class="privacy-list">
+            <li>
+              Decoded locally from the URL inside your browser-no database or
+              server stored this message.
+            </li>
+            <li>
+              Displayed as read-only plain text so embedded HTML or scripts are
+              never executed.
+            </li>
+            <li>
+              Anyone with this URL can read it; compression and encoding are not
+              encryption.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <a href="https://nodbmsg.netlify.app/">NoDBMsg</a> - 100% client-side.
+        No database. No tracking. The URL is the message.
+      </div>
+    </footer>
+
+    <!-- Fallback Share Popover Menu (shown when Web Share API is unavailable) -->
+    <div
+      id="shareMenu"
+      class="share-menu hidden"
+      role="menu"
+      aria-label="Share link options"
+    >
+      <a
+        id="shareWhatsApp"
+        class="share-menu-item"
+        role="menuitem"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+          ></path>
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+      <a
+        id="shareTelegram"
+        class="share-menu-item"
+        role="menuitem"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+        <span>Telegram</span>
+      </a>
+      <a
+        id="shareTwitter"
+        class="share-menu-item"
+        role="menuitem"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 4l16 16"></path>
+          <path d="M20 4L4 20"></path>
+        </svg>
+        <span>X / Twitter</span>
+      </a>
+      <a
+        id="shareLinkedIn"
+        class="share-menu-item hidden"
+        role="menuitem"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+          ></path>
+          <rect x="2" y="9" width="4" height="12"></rect>
+          <circle cx="4" cy="4" r="2"></circle>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+      <a
+        id="shareEmail"
+        class="share-menu-item"
+        role="menuitem"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+          ></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+        <span>Email</span>
+      </a>
+      <div class="share-menu-divider" role="separator"></div>
+      <button
+        id="shareCopyBtn"
+        class="share-menu-item"
+        type="button"
+        role="menuitem"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path
+            d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+          ></path>
+        </svg>
+        <span id="shareCopyLabel">Copy Link + Message</span>
+      </button>
+    </div>
+
+    <div
+      id="toast"
+      class="toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        const isFileProtocol = window.location.protocol === "file:";
+        const SAFE_URL_LIMIT = 2000;
+        const WARN_URL_LIMIT = 1500;
+        const HTTP_BASELINE_LIMIT = 8000;
+
+        // 1-byte payload header:
+        //   0x00 = raw UTF-8 bytes (fallback when smaller or when CompressionStream is unavailable)
+        //   0x01 = deflate-raw compressed UTF-8 bytes
+        //   0x02 = PBKDF2-SHA-256 + AES-256-GCM encrypted payload: [0x02][16-byte salt][12-byte IV][ciphertext]
+        const HEADER_RAW_UTF8 = 0x00;
+        const HEADER_DEFLATE_RAW = 0x01;
+        const HEADER_ENCRYPTED = 0x02;
+        const ENC_SALT_BYTES = 16;
+        const ENC_IV_BYTES = 12;
+        const ENC_TAG_BYTES = 16;
+        const PBKDF2_ITERATIONS = 100000;
+
+        // ---------- DOM Elements ----------
+        const senderView = document.getElementById("senderView");
+        const viewerView = document.getElementById("viewerView");
+        const homeLink = document.getElementById("homeLink");
+        const newNoteBtn = document.getElementById("newNoteBtn");
+        const shareSiteBtn = document.getElementById("shareSiteBtn");
+        const themeToggle = document.getElementById("themeToggle");
+        const themeColorMeta = document.getElementById("themeColorMeta");
+        const robotsMeta = document.getElementById("robotsMeta");
+        const modeBadge = document.getElementById("modeBadge");
+
+        const messageInput = document.getElementById("messageInput");
+        const inputCharCount = document.getElementById("inputCharCount");
+        const inputWordCount = document.getElementById("inputWordCount");
+        const liveUrlLen = document.getElementById("liveUrlLen");
+        const limitStatus = document.getElementById("limitStatus");
+        const limitBarFill = document.getElementById("limitBarFill");
+        const lockToggle = document.getElementById("lockToggle");
+        const passwordFieldWrap = document.getElementById("passwordFieldWrap");
+        const passwordInput = document.getElementById("passwordInput");
+        const togglePasswordBtn = document.getElementById("togglePasswordBtn");
+        const clearBtn = document.getElementById("clearBtn");
+        const generateBtn = document.getElementById("generateBtn");
+        const copyUrlInlineBtn = document.getElementById("copyUrlInlineBtn");
+        const shareInlineBtn = document.getElementById("shareInlineBtn");
+        const senderError = document.getElementById("senderError");
+
+        const resultSection = document.getElementById("resultSection");
+        const generatedUrlPreview = document.getElementById(
+          "generatedUrlPreview",
+        );
+        const urlLengthBadge = document.getElementById("urlLengthBadge");
+        const urlLengthWarning = document.getElementById("urlLengthWarning");
+        const copyUrlBtn = document.getElementById("copyUrlBtn");
+        const shortenUrlBtn = document.getElementById("shortenUrlBtn");
+        const aliasDetails = document.getElementById("aliasDetails");
+        const aliasInput = document.getElementById("aliasInput");
+        const shortUrlBox = document.getElementById("shortUrlBox");
+        const shortUrlLink = document.getElementById("shortUrlLink");
+        const copyShortUrlBtn = document.getElementById("copyShortUrlBtn");
+        const shareShortUrlBtn = document.getElementById("shareShortUrlBtn");
+        const shortenError = document.getElementById("shortenError");
+        const shareResultBtn = document.getElementById("shareResultBtn");
+        const formatButtons = Array.from(
+          document.querySelectorAll(".format-btn"),
+        );
+        const toastEl = document.getElementById("toast");
+        const openPreviewBtn = document.getElementById("openPreviewBtn");
+        const toggleQrBtn = document.getElementById("toggleQrBtn");
+        const qrWrapper = document.getElementById("qrWrapper");
+        const qrcodeDiv = document.getElementById("qrcode");
+        const qrNote = document.getElementById("qrNote");
+
+        const viewerToolbar = document.getElementById("viewerToolbar");
+        const viewerCharCount = document.getElementById("viewerCharCount");
+        const viewerWordCount = document.getElementById("viewerWordCount");
+        const copyTextBtn = document.getElementById("copyTextBtn");
+        const shareViewerBtn = document.getElementById("shareViewerBtn");
+        const downloadTxtBtn = document.getElementById("downloadTxtBtn");
+        const unlockBox = document.getElementById("unlockBox");
+        const unlockForm = document.getElementById("unlockForm");
+        const unlockPasswordInput = document.getElementById(
+          "unlockPasswordInput",
+        );
+        const toggleUnlockPasswordBtn = document.getElementById(
+          "toggleUnlockPasswordBtn",
+        );
+        const unlockBtn = document.getElementById("unlockBtn");
+        const viewerError = document.getElementById("viewerError");
+        const sharedMessageContent = document.getElementById(
+          "sharedMessageContent",
+        );
+
+        const shareMenu = document.getElementById("shareMenu");
+        const shareWhatsApp = document.getElementById("shareWhatsApp");
+        const shareTelegram = document.getElementById("shareTelegram");
+        const shareTwitter = document.getElementById("shareTwitter");
+        const shareLinkedIn = document.getElementById("shareLinkedIn");
+        const shareEmail = document.getElementById("shareEmail");
+        const shareCopyBtn = document.getElementById("shareCopyBtn");
+        const shareCopyLabel = document.getElementById("shareCopyLabel");
+
+        const SHARE_TITLE = "NoDBMsg";
+        const SHARE_TEXT = "I shared a message with you via NoDBMsg:";
+        const SITE_SHARE_TITLE =
+          "NoDBMsg — Your Message. Your URL. No Database.";
+        const SITE_SHARE_TEXT =
+          "Check out NoDBMsg: share text straight inside a URL with zero database, zero backend, no accounts, optional password lock (AES-256 encryption), and QR codes. 100% private in your browser!";
+        const SITE_SHARE_URL = "https://nodbmsg.netlify.app/";
+        let activeShareTrigger = null;
+        let activeSharePayload = null;
+
+        const textEncoder = new TextEncoder();
+        const textDecoder = new TextDecoder("utf-8", { fatal: true });
+
+        const supportsCompressionStream =
+          typeof CompressionStream === "function" &&
+          typeof DecompressionStream === "function";
+
+        const supportsWebCrypto =
+          typeof crypto !== "undefined" &&
+          crypto &&
+          typeof crypto.subtle !== "undefined" &&
+          typeof crypto.getRandomValues === "function";
+
+        let currentGeneratedUrl = "";
+        let currentOutputFormat = "url";
+        let currentShortUrl = "";
+        let currentEncodedPayload = "";
+        let currentDecodedText = "";
+        let currentEncryptedBytes = null;
+        let qrVisible = false;
+        let liveEstimateTimer = null;
+        let toastTimer = null;
+        let estimateSeq = 0;
+        const copyTimers = new WeakMap();
+
+        // ---------- Mode Badge ----------
+        if (isFileProtocol && !supportsCompressionStream) {
+          modeBadge.textContent =
+            "Local hash URL • Raw UTF-8 fallback (no DEFLATE API)";
+        } else if (isFileProtocol) {
+          modeBadge.textContent = "Local hash URL • DEFLATE + URL-safe Base64";
+        } else if (!supportsCompressionStream) {
+          modeBadge.textContent =
+            "Raw UTF-8 fallback (browser lacks DEFLATE API)";
+        }
+
+        // ---------- Theme ----------
+        function applyTheme(theme) {
+          document.documentElement.setAttribute("data-theme", theme);
+          if (themeColorMeta) {
+            themeColorMeta.setAttribute(
+              "content",
+              theme === "dark" ? "#0b1120" : "#f8fafc",
+            );
+          }
+          try {
+            localStorage.setItem("nodbmsg-theme", theme);
+          } catch (_) {}
+        }
+
+        const initialTheme =
+          document.documentElement.getAttribute("data-theme") === "dark"
+            ? "dark"
+            : "light";
+        applyTheme(initialTheme);
+
+        themeToggle.addEventListener("click", () => {
+          const current = document.documentElement.getAttribute("data-theme");
+          applyTheme(current === "dark" ? "light" : "dark");
+        });
+
+        // ---------- Helpers ----------
+        function countChars(str) {
+          let count = 0;
+          for (const _ of str) {
+            count++;
+          }
+          return count;
+        }
+
+        function countWords(str) {
+          const trimmed = str.trim();
+          if (!trimmed) return 0;
+          return trimmed.split(/\s+/).length;
+        }
+
+        function showAlert(el, msg) {
+          el.textContent = msg;
+          el.classList.remove("hidden");
+        }
+
+        function hideAlert(el) {
+          el.textContent = "";
+          el.classList.add("hidden");
+        }
+
+        function makeError(message, code) {
+          const err = new Error(message);
+          err.code = code;
+          return err;
+        }
+
+        function showToast(message, variant = "info") {
+          if (!toastEl) return;
+          if (toastTimer) clearTimeout(toastTimer);
+          toastEl.textContent = message;
+          toastEl.className = "toast";
+          if (variant === "success") toastEl.classList.add("toast-success");
+          else if (variant === "error") toastEl.classList.add("toast-error");
+          // Force reflow so rapid consecutive toasts restart animation cleanly
+          void toastEl.offsetWidth;
+          toastEl.classList.add("show");
+          toastTimer = setTimeout(() => {
+            toastEl.classList.remove("show");
+            toastTimer = null;
+          }, 2200);
+        }
+
+        function escapeHtmlAttr(value) {
+          return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+        }
+
+        function formatOutputValue(url, format = currentOutputFormat) {
+          if (!url) return "";
+          if (format === "markdown") {
+            return `[NoDBMsg](${url})`;
+          }
+          if (format === "html") {
+            return `<a href="${escapeHtmlAttr(url)}">NoDBMsg</a>`;
+          }
+          return url;
+        }
+
+        function updateFormattedOutput() {
+          generatedUrlPreview.textContent = formatOutputValue(
+            currentGeneratedUrl,
+            currentOutputFormat,
+          );
+          formatButtons.forEach((btn) => {
+            const active = btn.dataset.format === currentOutputFormat;
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        }
+
+        async function copyToClipboard(text, btn, originalLabel) {
+          const existingTimer = copyTimers.get(btn);
+          if (existingTimer) {
+            clearTimeout(existingTimer);
+          }
+
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const temp = document.createElement("textarea");
+              temp.value = text;
+              temp.setAttribute("readonly", "");
+              temp.style.position = "fixed";
+              temp.style.left = "-9999px";
+              document.body.appendChild(temp);
+              temp.focus();
+              temp.select();
+              const ok = document.execCommand("copy");
+              document.body.removeChild(temp);
+              if (!ok) {
+                throw new Error("Copy command failed");
+              }
+            }
+            btn.textContent = "Copied!";
+            btn.classList.add("btn-success");
+            showToast("Copied to clipboard.", "success");
+          } catch (_) {
+            btn.textContent = "Copy failed";
+            btn.classList.remove("btn-success");
+            showToast("Could not copy to clipboard.", "error");
+          }
+
+          const timer = setTimeout(() => {
+            btn.textContent = originalLabel;
+            btn.classList.remove("btn-success");
+            copyTimers.delete(btn);
+          }, 1800);
+          copyTimers.set(btn, timer);
+        }
+
+        // ---------- URL-Safe Base64 Encoding / Decoding ----------
+        function bytesToBase64Url(bytes) {
+          let binary = "";
+          const chunkSize = 0x8000;
+          for (let i = 0; i < bytes.length; i += chunkSize) {
+            binary += String.fromCharCode.apply(
+              null,
+              bytes.subarray(i, i + chunkSize),
+            );
+          }
+          return btoa(binary)
+            .replace(/\+/g, "-")
+            .replace(/\//g, "_")
+            .replace(/=+$/g, "");
+        }
+
+        function base64UrlToBytes(b64url) {
+          if (!b64url || !/^[A-Za-z0-9\-_]+$/.test(b64url)) {
+            throw makeError(
+              "URL contains invalid encoded characters.",
+              "CORRUPTED",
+            );
+          }
+          let b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
+          const pad = b64.length % 4;
+          if (pad === 2) b64 += "==";
+          else if (pad === 3) b64 += "=";
+          else if (pad === 1) {
+            throw makeError(
+              "Encoded data appears truncated or corrupted.",
+              "CORRUPTED",
+            );
+          }
+
+          let binary;
+          try {
+            binary = atob(b64);
+          } catch (_) {
+            throw makeError("Encoded data could not be parsed.", "CORRUPTED");
+          }
+
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          return bytes;
+        }
+
+        // ---------- 1-Byte Framed Payload Compression / Decompression ----------
+        function prependHeader(headerByte, dataBytes) {
+          const framed = new Uint8Array(1 + dataBytes.length);
+          framed[0] = headerByte;
+          framed.set(dataBytes, 1);
+          return framed;
+        }
+
+        async function streamTransform(bytes, stream) {
+          const writer = stream.writable.getWriter();
+          const writePromise = (async () => {
+            await writer.write(bytes);
+            await writer.close();
+          })().catch(() => {
+            // Errors surface on the readable side below.
+          });
+          const buffer = await new Response(stream.readable).arrayBuffer();
+          await writePromise;
+          return new Uint8Array(buffer);
+        }
+
+        async function compressText(text) {
+          const rawBytes = textEncoder.encode(text);
+
+          if (supportsCompressionStream) {
+            const compressedBytes = await streamTransform(
+              rawBytes,
+              new CompressionStream("deflate-raw"),
+            );
+            // Only use deflate-raw when it actually reduces size compared to raw UTF-8.
+            if (compressedBytes.length < rawBytes.length) {
+              const framedBytes = prependHeader(
+                HEADER_DEFLATE_RAW,
+                compressedBytes,
+              );
+              return {
+                rawBytes,
+                framedBytes,
+                encoded: bytesToBase64Url(framedBytes),
+                method: "deflate-raw (0x01)",
+              };
+            }
+          }
+
+          const framedBytes = prependHeader(HEADER_RAW_UTF8, rawBytes);
+          return {
+            rawBytes,
+            framedBytes,
+            encoded: bytesToBase64Url(framedBytes),
+            method: "raw UTF-8 (0x00)",
+          };
+        }
+
+        async function decodeInnerFramedBytes(framedBytes) {
+          if (framedBytes.length < 1) {
+            throw makeError("URL payload is empty or truncated.", "CORRUPTED");
+          }
+
+          const mode = framedBytes[0];
+          const bodyBytes = framedBytes.subarray(1);
+
+          if (mode === HEADER_RAW_UTF8) {
+            return textDecoder.decode(bodyBytes);
+          }
+
+          if (mode === HEADER_DEFLATE_RAW) {
+            if (!supportsCompressionStream) {
+              throw makeError(
+                "Your browser does not support native DEFLATE decompression (DecompressionStream API). Please open this NoDBMsg link in a modern browser such as Chrome, Edge, Firefox, or Safari.",
+                "UNSUPPORTED_BROWSER",
+              );
+            }
+            const rawBytes = await streamTransform(
+              bodyBytes,
+              new DecompressionStream("deflate-raw"),
+            );
+            return textDecoder.decode(rawBytes);
+          }
+
+          throw makeError(
+            "Unsupported or unrecognized NoDBMsg payload header.",
+            "CORRUPTED",
+          );
+        }
+
+        async function deriveAesKey(password, saltBytes, usages) {
+          const baseKey = await crypto.subtle.importKey(
+            "raw",
+            textEncoder.encode(password),
+            "PBKDF2",
+            false,
+            ["deriveKey"],
+          );
+          return crypto.subtle.deriveKey(
+            {
+              name: "PBKDF2",
+              salt: saltBytes,
+              iterations: PBKDF2_ITERATIONS,
+              hash: "SHA-256",
+            },
+            baseKey,
+            { name: "AES-GCM", length: 256 },
+            false,
+            usages,
+          );
+        }
+
+        // Layout: [0x02][16-byte random salt][12-byte random IV][ciphertext + 16-byte GCM tag]
+        async function encryptBytes(innerFramedBytes, password) {
+          if (!supportsWebCrypto) {
+            throw makeError(
+              "Password locking requires a modern browser over HTTPS or local file://.",
+              "CRYPTO_UNSUPPORTED",
+            );
+          }
+          const salt = crypto.getRandomValues(new Uint8Array(ENC_SALT_BYTES));
+          const iv = crypto.getRandomValues(new Uint8Array(ENC_IV_BYTES));
+          const key = await deriveAesKey(password, salt, ["encrypt"]);
+          const cipherBuf = await crypto.subtle.encrypt(
+            { name: "AES-GCM", iv },
+            key,
+            innerFramedBytes,
+          );
+          const cipherBytes = new Uint8Array(cipherBuf);
+          const out = new Uint8Array(
+            1 + ENC_SALT_BYTES + ENC_IV_BYTES + cipherBytes.length,
+          );
+          out[0] = HEADER_ENCRYPTED;
+          out.set(salt, 1);
+          out.set(iv, 1 + ENC_SALT_BYTES);
+          out.set(cipherBytes, 1 + ENC_SALT_BYTES + ENC_IV_BYTES);
+          return out;
+        }
+
+        async function decryptPayloadBytes(framedBytes, password) {
+          if (!supportsWebCrypto) {
+            throw makeError(
+              "Unlocking requires a modern browser over HTTPS or local file://.",
+              "CRYPTO_UNSUPPORTED",
+            );
+          }
+          if (
+            framedBytes.length <
+            1 + ENC_SALT_BYTES + ENC_IV_BYTES + ENC_TAG_BYTES + 1
+          ) {
+            throw makeError(
+              "Encrypted URL appears truncated or corrupted.",
+              "CORRUPTED",
+            );
+          }
+          const salt = framedBytes.subarray(1, 1 + ENC_SALT_BYTES);
+          const iv = framedBytes.subarray(
+            1 + ENC_SALT_BYTES,
+            1 + ENC_SALT_BYTES + ENC_IV_BYTES,
+          );
+          const cipherBytes = framedBytes.subarray(
+            1 + ENC_SALT_BYTES + ENC_IV_BYTES,
+          );
+          const key = await deriveAesKey(password, salt, ["decrypt"]);
+          let innerBuf;
+          try {
+            innerBuf = await crypto.subtle.decrypt(
+              { name: "AES-GCM", iv },
+              key,
+              cipherBytes,
+            );
+          } catch (_) {
+            throw makeError("Wrong password.", "WRONG_PASSWORD");
+          }
+          return decodeInnerFramedBytes(new Uint8Array(innerBuf));
+        }
+
+        async function decompressPayload(encoded) {
+          const framedBytes = base64UrlToBytes(encoded);
+          if (framedBytes.length < 1) {
+            throw makeError("URL payload is empty or truncated.", "CORRUPTED");
+          }
+          if (framedBytes[0] === HEADER_ENCRYPTED) {
+            return { locked: true, bytes: framedBytes, text: "" };
+          }
+          const text = await decodeInnerFramedBytes(framedBytes);
+          return { locked: false, bytes: framedBytes, text };
+        }
+
+        // ---------- URL Extraction & Building (Local file:// + Hosted Compatible) ----------
+        function getBaseUrlWithoutHash() {
+          return window.location.href.split("#")[0];
+        }
+
+        function safeDecodeSegment(segment) {
+          try {
+            return { value: decodeURIComponent(segment).trim(), error: false };
+          } catch (_) {
+            return { value: "", error: true };
+          }
+        }
+
+        function getRouteFromLocation() {
+          const hash = (window.location.hash || "").replace(/^#\/?/, "");
+          if (hash) {
+            return safeDecodeSegment(hash);
+          }
+          if (!isFileProtocol) {
+            const stripped = (window.location.pathname || "/").replace(
+              /^\/+|\/+$/g,
+              "",
+            );
+            if (
+              stripped &&
+              stripped !== "index.html" &&
+              stripped !== "index.htm" &&
+              stripped !== "404" &&
+              stripped !== "404.html"
+            ) {
+              return safeDecodeSegment(stripped);
+            }
+          }
+          return { value: "", error: false };
+        }
+
+        function buildShareUrl(encoded) {
+          if (isFileProtocol) {
+            return `${getBaseUrlWithoutHash()}#/${encoded}`;
+          }
+          return `${window.location.origin}/${encoded}`;
+        }
+
+        // ---------- Live Limit Meter ----------
+        function updateLimitMeter(urlLength, urlBytes = urlLength) {
+          liveUrlLen.textContent = urlLength.toLocaleString();
+          const pct = Math.min(100, (urlLength / SAFE_URL_LIMIT) * 100);
+          limitBarFill.style.width = `${pct}%`;
+
+          limitStatus.className = "limit-status";
+          limitBarFill.className = "limit-bar-fill";
+
+          if (urlLength === 0) {
+            limitStatus.textContent = "All-platform safe";
+            limitStatus.classList.add("ok");
+          } else if (urlLength <= WARN_URL_LIMIT) {
+            limitStatus.textContent = "All-platform safe";
+            limitStatus.classList.add("ok");
+          } else if (urlLength <= SAFE_URL_LIMIT) {
+            limitStatus.textContent = "Approaching 2,000-char safe limit";
+            limitStatus.classList.add("warn");
+            limitBarFill.classList.add("warn");
+          } else if (urlBytes <= HTTP_BASELINE_LIMIT) {
+            limitStatus.textContent =
+              "Over 2,000 safe limit (may truncate in apps/QR)";
+            limitStatus.classList.add("over");
+            limitBarFill.classList.add("over");
+          } else {
+            limitStatus.textContent =
+              "Over 8,000-byte HTTP baseline (may fail on servers)";
+            limitStatus.classList.add("over");
+            limitBarFill.classList.add("over");
+          }
+        }
+
+        function scheduleLiveEstimate() {
+          clearTimeout(liveEstimateTimer);
+          const seq = ++estimateSeq;
+          const text = messageInput.value;
+          if (!text.length) {
+            updateLimitMeter(0, 0);
+            return;
+          }
+          liveEstimateTimer = setTimeout(async () => {
+            try {
+              const { framedBytes } = await compressText(text);
+              if (seq !== estimateSeq) return;
+              let totalBytes = framedBytes.length;
+              if (lockToggle.checked) {
+                totalBytes += 1 + ENC_SALT_BYTES + ENC_IV_BYTES + ENC_TAG_BYTES;
+              }
+              const approxEncodedLen = Math.ceil((totalBytes * 4) / 3);
+              const approxUrl = buildShareUrl("A".repeat(approxEncodedLen));
+              const urlBytes = textEncoder.encode(approxUrl).length;
+              updateLimitMeter(approxUrl.length, urlBytes);
+            } catch (_) {
+              // Keep UI quiet while typing if compression fails
+            }
+          }, 120);
+        }
+
+        // ---------- Sender Logic ----------
+        function updateInputCounts() {
+          const text = messageInput.value;
+          inputCharCount.textContent = countChars(text).toLocaleString();
+          inputWordCount.textContent = countWords(text).toLocaleString();
+        }
+
+        // ---------- Password Visibility Toggle Helper ----------
+        function resetPasswordVisibility(inputEl, toggleBtn) {
+          inputEl.type = "password";
+          toggleBtn.setAttribute("aria-pressed", "false");
+          toggleBtn.setAttribute("aria-label", "Show password");
+        }
+
+        function bindPasswordToggle(inputEl, toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const show = inputEl.type === "password";
+            inputEl.type = show ? "text" : "password";
+            toggleBtn.setAttribute("aria-pressed", show ? "true" : "false");
+            toggleBtn.setAttribute(
+              "aria-label",
+              show ? "Hide password" : "Show password",
+            );
+            inputEl.focus();
+          });
+        }
+
+        bindPasswordToggle(passwordInput, togglePasswordBtn);
+        bindPasswordToggle(unlockPasswordInput, toggleUnlockPasswordBtn);
+
+        lockToggle.addEventListener("change", () => {
+          hideAlert(senderError);
+          if (lockToggle.checked) {
+            passwordFieldWrap.classList.remove("hidden");
+            passwordInput.focus();
+          } else {
+            passwordFieldWrap.classList.add("hidden");
+            passwordInput.value = "";
+            resetPasswordVisibility(passwordInput, togglePasswordBtn);
+          }
+          scheduleLiveEstimate();
+        });
+
+        passwordInput.addEventListener("input", () => {
+          hideAlert(senderError);
+        });
+
+        messageInput.addEventListener("input", () => {
+          updateInputCounts();
+          scheduleLiveEstimate();
+          hideAlert(senderError);
+        });
+
+        messageInput.addEventListener("keydown", (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+            e.preventDefault();
+            if (!generateBtn.disabled) {
+              generateBtn.click();
+            }
+          }
+        });
+
+        aliasInput.addEventListener("input", () => {
+          const cleaned = aliasInput.value.replace(/[^a-zA-Z0-9_-]/g, "");
+          if (cleaned !== aliasInput.value) {
+            aliasInput.value = cleaned;
+          }
+          hideAlert(shortenError);
+        });
+
+        formatButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const nextFormat = btn.dataset.format;
+            if (!nextFormat) return;
+            currentOutputFormat = nextFormat;
+            updateFormattedOutput();
+          });
+        });
+
+        function resetShortUrlState(enableButton = false) {
+          if (activeShareTrigger === shareShortUrlBtn) {
+            closeShareMenu();
+          }
+          currentShortUrl = "";
+          shortUrlBox.classList.add("hidden");
+          shortUrlLink.textContent = "";
+          shortUrlLink.removeAttribute("href");
+          shareShortUrlBtn.disabled = true;
+          shortenUrlBtn.disabled = !enableButton;
+          shortenUrlBtn.textContent = "Shorten URL";
+          hideAlert(shortenError);
+        }
+
+        function isSafeHttpUrl(value) {
+          if (typeof value !== "string") return false;
+          try {
+            const parsed = new URL(value);
+            return parsed.protocol === "http:" || parsed.protocol === "https:";
+          } catch (_) {
+            return false;
+          }
+        }
+
+        clearBtn.addEventListener("click", () => {
+          clearTimeout(liveEstimateTimer);
+          estimateSeq++;
+          messageInput.value = "";
+          aliasInput.value = "";
+          if (aliasDetails) aliasDetails.open = false;
+          currentOutputFormat = "url";
+          updateFormattedOutput();
+          lockToggle.checked = false;
+          passwordFieldWrap.classList.add("hidden");
+          passwordInput.value = "";
+          resetPasswordVisibility(passwordInput, togglePasswordBtn);
+          updateInputCounts();
+          updateLimitMeter(0, 0);
+          resultSection.classList.add("hidden");
+          copyUrlInlineBtn.classList.add("hidden");
+          shareInlineBtn.classList.add("hidden");
+          resetShortUrlState(false);
+          closeShareMenu();
+          qrWrapper.classList.add("hidden");
+          qrVisible = false;
+          toggleQrBtn.textContent = "Show QR Code";
+          qrcodeDiv.innerHTML = "";
+          hideAlert(qrNote);
+          hideAlert(senderError);
+          hideAlert(urlLengthWarning);
+          currentGeneratedUrl = "";
+          currentEncodedPayload = "";
+          messageInput.focus();
+        });
+
+        generateBtn.addEventListener("click", async () => {
+          const text = messageInput.value;
+          hideAlert(senderError);
+          hideAlert(urlLengthWarning);
+
+          if (!text.length) {
+            showAlert(
+              senderError,
+              "Please enter or paste a message before generating a URL.",
+            );
+            return;
+          }
+
+          const usePassword = lockToggle.checked;
+          const password = usePassword ? passwordInput.value : "";
+          if (usePassword && !password.length) {
+            showAlert(
+              senderError,
+              "Enter a password or turn off Lock with password.",
+            );
+            passwordInput.focus();
+            return;
+          }
+
+          generateBtn.disabled = true;
+          const originalBtnText = generateBtn.textContent;
+          generateBtn.textContent = usePassword
+            ? "Encrypting..."
+            : "Encoding...";
+
+          try {
+            const { framedBytes, encoded: plainEncoded } =
+              await compressText(text);
+            let encoded = plainEncoded;
+            if (usePassword) {
+              const encryptedBytes = await encryptBytes(framedBytes, password);
+              encoded = bytesToBase64Url(encryptedBytes);
+            }
+            const url = buildShareUrl(encoded);
+            const urlBytes = textEncoder.encode(url).length;
+
+            currentGeneratedUrl = url;
+            currentEncodedPayload = encoded;
+
+            updateLimitMeter(url.length, urlBytes);
+
+            updateFormattedOutput();
+            urlLengthBadge.textContent = `${url.length.toLocaleString()} chars`;
+
+            if (urlBytes > HTTP_BASELINE_LIMIT) {
+              showAlert(
+                urlLengthWarning,
+                `Warning: This URL is ${url.length.toLocaleString()} characters (${urlBytes.toLocaleString()} bytes), exceeding the 8,000-byte HTTP baseline. Many servers, browsers, QR codes, and messaging apps may truncate or reject it.`,
+              );
+            } else if (url.length > SAFE_URL_LIMIT) {
+              showAlert(
+                urlLengthWarning,
+                `Heads up: This URL is ${url.length.toLocaleString()} characters long. Modern browsers usually accept it, but some QR codes, older apps, or messaging platforms may truncate URLs over 2,000 characters.`,
+              );
+            }
+
+            resultSection.classList.remove("hidden");
+            copyUrlInlineBtn.classList.remove("hidden");
+            shareInlineBtn.classList.remove("hidden");
+            resetShortUrlState(true);
+            closeShareMenu();
+
+            qrVisible = false;
+            qrWrapper.classList.add("hidden");
+            toggleQrBtn.textContent = "Show QR Code";
+            qrcodeDiv.innerHTML = "";
+            hideAlert(qrNote);
+          } catch (err) {
+            showAlert(senderError, err.message || "Failed to encode message.");
+          } finally {
+            generateBtn.disabled = false;
+            generateBtn.textContent = originalBtnText;
+          }
+        });
+
+        copyUrlInlineBtn.addEventListener("click", () => {
+          if (!currentGeneratedUrl) return;
+          copyToClipboard(currentGeneratedUrl, copyUrlInlineBtn, "Copy URL");
+        });
+
+        copyUrlBtn.addEventListener("click", () => {
+          if (!currentGeneratedUrl) return;
+          copyToClipboard(
+            formatOutputValue(currentGeneratedUrl, currentOutputFormat),
+            copyUrlBtn,
+            "Copy URL",
+          );
+        });
+
+        shortenUrlBtn.addEventListener("click", async () => {
+          if (!currentGeneratedUrl) return;
+          hideAlert(shortenError);
+
+          if (isFileProtocol) {
+            const msg =
+              "URL shortening is only available on the hosted site (https://nodbmsg.netlify.app/).";
+            showAlert(shortenError, msg);
+            showToast(msg, "error");
+            return;
+          }
+
+          const rawAlias = aliasInput.value.trim();
+          const cleanAlias = rawAlias.replace(/[^a-zA-Z0-9_-]/g, "");
+          if (cleanAlias !== rawAlias || cleanAlias.length > 64) {
+            const msg =
+              "Custom alias can only use letters, numbers, - and _ (max 64 characters).";
+            showAlert(shortenError, msg);
+            showToast(msg, "error");
+            aliasInput.focus();
+            return;
+          }
+
+          const urlToShorten = currentGeneratedUrl;
+          const requestBody = { url: urlToShorten };
+          if (cleanAlias) {
+            requestBody.alias = cleanAlias;
+          }
+
+          shortenUrlBtn.disabled = true;
+          shortenUrlBtn.textContent = "Shortening...";
+
+          try {
+            const response = await fetch("/.netlify/functions/shorten", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(requestBody),
+            });
+
+            let data = null;
+            try {
+              data = await response.json();
+            } catch (_) {
+              data = null;
+            }
+
+            if (urlToShorten !== currentGeneratedUrl) {
+              return;
+            }
+
+            if (!response.ok) {
+              const errMsg =
+                data && typeof data.error === "string"
+                  ? data.error
+                  : "Could not shorten this URL. Please try again.";
+              throw new Error(errMsg);
+            }
+
+            const shortUrl =
+              data && typeof data.short_url === "string"
+                ? data.short_url.trim()
+                : "";
+            if (!isSafeHttpUrl(shortUrl)) {
+              throw new Error("Received an invalid short URL.");
+            }
+
+            currentShortUrl = shortUrl;
+            shortUrlLink.href = shortUrl;
+            shortUrlLink.textContent = shortUrl;
+            shareShortUrlBtn.disabled = false;
+            shortUrlBox.classList.remove("hidden");
+            showToast("Short URL created.", "success");
+          } catch (err) {
+            if (urlToShorten === currentGeneratedUrl) {
+              if (activeShareTrigger === shareShortUrlBtn) {
+                closeShareMenu();
+              }
+              currentShortUrl = "";
+              shortUrlBox.classList.add("hidden");
+              shortUrlLink.textContent = "";
+              shortUrlLink.removeAttribute("href");
+              shareShortUrlBtn.disabled = true;
+              const errMsg =
+                err && err.message
+                  ? err.message
+                  : "Could not shorten this URL. Please try again.";
+              showAlert(shortenError, errMsg);
+              showToast(errMsg, "error");
+            }
+          } finally {
+            if (urlToShorten === currentGeneratedUrl) {
+              shortenUrlBtn.disabled = !currentGeneratedUrl;
+              shortenUrlBtn.textContent = "Shorten URL";
+            }
+          }
+        });
+
+        copyShortUrlBtn.addEventListener("click", () => {
+          if (!currentShortUrl) return;
+          copyToClipboard(currentShortUrl, copyShortUrlBtn, "Copy Short URL");
+        });
+
+        shareShortUrlBtn.addEventListener("click", () => {
+          if (!currentShortUrl) return;
+          handleShareClick(shareShortUrlBtn, {
+            title: SHARE_TITLE,
+            text: SHARE_TEXT,
+            url: currentShortUrl,
+            isSite: false,
+          });
+        });
+
+        // ---------- Universal Share (Web Share API + Fallback Menu) ----------
+        function closeShareMenu(restoreFocus = false) {
+          if (shareMenu.classList.contains("hidden")) return;
+          shareMenu.classList.add("hidden");
+          if (activeShareTrigger) {
+            activeShareTrigger.setAttribute("aria-expanded", "false");
+            if (restoreFocus) {
+              activeShareTrigger.focus();
+            }
+            activeShareTrigger = null;
+          }
+          activeSharePayload = null;
+        }
+
+        function positionShareMenu(triggerBtn) {
+          const margin = 8;
+          const rect = triggerBtn.getBoundingClientRect();
+          const menuRect = shareMenu.getBoundingClientRect();
+
+          let left = rect.right - menuRect.width;
+          if (left < margin) {
+            left = Math.min(
+              rect.left,
+              window.innerWidth - menuRect.width - margin,
+            );
+          }
+          left = Math.max(margin, left);
+
+          let top = rect.bottom + 6;
+          if (top + menuRect.height > window.innerHeight - margin) {
+            const above = rect.top - menuRect.height - 6;
+            if (above >= margin) {
+              top = above;
+            } else {
+              top = Math.max(
+                margin,
+                window.innerHeight - menuRect.height - margin,
+              );
+            }
+          }
+
+          shareMenu.style.left = `${Math.round(left)}px`;
+          shareMenu.style.top = `${Math.round(top)}px`;
+        }
+
+        function openShareMenu(triggerBtn, payload) {
+          const combined = `${payload.text} ${payload.url}`;
+          shareWhatsApp.href = `https://wa.me/?text=${encodeURIComponent(combined)}`;
+          shareTelegram.href = `https://t.me/share/url?url=${encodeURIComponent(payload.url)}&text=${encodeURIComponent(payload.text)}`;
+          shareTwitter.href = `https://twitter.com/intent/tweet?url=${encodeURIComponent(payload.url)}&text=${encodeURIComponent(payload.text)}`;
+          if (payload.isSite) {
+            shareLinkedIn.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(payload.url)}`;
+            shareLinkedIn.classList.remove("hidden");
+            shareCopyLabel.textContent = "Copy Site Link + Message";
+          } else {
+            shareLinkedIn.classList.add("hidden");
+            shareCopyLabel.textContent = "Copy Link + Message";
+          }
+          shareEmail.href = `mailto:?subject=${encodeURIComponent(payload.title)}&body=${encodeURIComponent(combined)}`;
+          shareCopyBtn.classList.remove("btn-success");
+
+          activeShareTrigger = triggerBtn;
+          activeSharePayload = payload;
+          triggerBtn.setAttribute("aria-expanded", "true");
+          shareMenu.classList.remove("hidden");
+          positionShareMenu(triggerBtn);
+        }
+
+        async function handleShareClick(triggerBtn, payload) {
+          if (!payload || !payload.url) return;
+
+          if (typeof navigator.share === "function") {
+            closeShareMenu();
+            try {
+              await navigator.share({
+                title: payload.title,
+                text: payload.text,
+                url: payload.url,
+              });
+              showToast("Shared.", "success");
+              return;
+            } catch (err) {
+              if (err && err.name === "AbortError") {
+                return;
+              }
+              // Fall through to the fallback menu if the platform rejects navigator.share
+            }
+          }
+
+          if (
+            activeShareTrigger === triggerBtn &&
+            !shareMenu.classList.contains("hidden")
+          ) {
+            closeShareMenu();
+            return;
+          }
+
+          if (activeShareTrigger && activeShareTrigger !== triggerBtn) {
+            activeShareTrigger.setAttribute("aria-expanded", "false");
+          }
+          openShareMenu(triggerBtn, payload);
+        }
+
+        shareSiteBtn.addEventListener("click", () => {
+          handleShareClick(shareSiteBtn, {
+            title: SITE_SHARE_TITLE,
+            text: SITE_SHARE_TEXT,
+            url: SITE_SHARE_URL,
+            isSite: true,
+          });
+        });
+
+        shareInlineBtn.addEventListener("click", () => {
+          handleShareClick(shareInlineBtn, {
+            title: SHARE_TITLE,
+            text: SHARE_TEXT,
+            url: currentGeneratedUrl,
+            isSite: false,
+          });
+        });
+
+        shareResultBtn.addEventListener("click", () => {
+          handleShareClick(shareResultBtn, {
+            title: SHARE_TITLE,
+            text: SHARE_TEXT,
+            url: currentGeneratedUrl,
+            isSite: false,
+          });
+        });
+
+        shareViewerBtn.addEventListener("click", () => {
+          handleShareClick(shareViewerBtn, {
+            title: SHARE_TITLE,
+            text: SHARE_TEXT,
+            url: window.location.href,
+            isSite: false,
+          });
+        });
+
+        shareCopyBtn.addEventListener("click", async () => {
+          if (!activeSharePayload) return;
+          const defaultLabel = activeSharePayload.isSite
+            ? "Copy Site Link + Message"
+            : "Copy Link + Message";
+          const combined = `${activeSharePayload.text} ${activeSharePayload.url}`;
+          const existingTimer = copyTimers.get(shareCopyBtn);
+          if (existingTimer) {
+            clearTimeout(existingTimer);
+          }
+
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(combined);
+            } else {
+              const temp = document.createElement("textarea");
+              temp.value = combined;
+              temp.setAttribute("readonly", "");
+              temp.style.position = "fixed";
+              temp.style.left = "-9999px";
+              document.body.appendChild(temp);
+              temp.focus();
+              temp.select();
+              const ok = document.execCommand("copy");
+              document.body.removeChild(temp);
+              if (!ok) {
+                throw new Error("Copy command failed");
+              }
+            }
+            shareCopyLabel.textContent = "Copied!";
+            shareCopyBtn.classList.add("btn-success");
+          } catch (_) {
+            shareCopyLabel.textContent = "Copy failed";
+            shareCopyBtn.classList.remove("btn-success");
+          }
+
+          const timer = setTimeout(() => {
+            shareCopyLabel.textContent = defaultLabel;
+            shareCopyBtn.classList.remove("btn-success");
+            copyTimers.delete(shareCopyBtn);
+            closeShareMenu();
+          }, 1200);
+          copyTimers.set(shareCopyBtn, timer);
+        });
+
+        [
+          shareWhatsApp,
+          shareTelegram,
+          shareTwitter,
+          shareLinkedIn,
+          shareEmail,
+        ].forEach((link) => {
+          link.addEventListener("click", () => {
+            closeShareMenu();
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          if (shareMenu.classList.contains("hidden")) return;
+          if (shareMenu.contains(e.target)) return;
+          if (activeShareTrigger && activeShareTrigger.contains(e.target))
+            return;
+          closeShareMenu();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !shareMenu.classList.contains("hidden")) {
+            closeShareMenu(true);
+          }
+        });
+
+        window.addEventListener("resize", () => {
+          if (!shareMenu.classList.contains("hidden") && activeShareTrigger) {
+            positionShareMenu(activeShareTrigger);
+          }
+        });
+
+        openPreviewBtn.addEventListener("click", () => {
+          if (!currentEncodedPayload) return;
+          if (isFileProtocol) {
+            const targetHash = `#/${currentEncodedPayload}`;
+            if (window.location.hash === targetHash) {
+              renderViewer(currentEncodedPayload);
+            } else {
+              window.location.hash = `/${currentEncodedPayload}`;
+            }
+          } else {
+            window.history.pushState({}, "", `/${currentEncodedPayload}`);
+            renderViewer(currentEncodedPayload);
+          }
+        });
+
+        toggleQrBtn.addEventListener("click", () => {
+          if (!currentGeneratedUrl) return;
+          qrVisible = !qrVisible;
+          if (!qrVisible) {
+            qrWrapper.classList.add("hidden");
+            toggleQrBtn.textContent = "Show QR Code";
+            return;
+          }
+
+          qrcodeDiv.innerHTML = "";
+          hideAlert(qrNote);
+          qrWrapper.classList.remove("hidden");
+          toggleQrBtn.textContent = "Hide QR Code";
+
+          if (currentGeneratedUrl.length > SAFE_URL_LIMIT) {
+            qrNote.textContent =
+              "This URL exceeds 2,000 characters and is too long to encode reliably in a standard QR code.";
+            qrNote.classList.remove("hidden");
+            return;
+          }
+
+          if (typeof QRCode === "undefined") {
+            qrNote.textContent =
+              "QR code library is still loading or unavailable offline.";
+            qrNote.classList.remove("hidden");
+            return;
+          }
+
+          try {
+            new QRCode(qrcodeDiv, {
+              text: currentGeneratedUrl,
+              width: 220,
+              height: 220,
+              colorDark: "#0f172a",
+              colorLight: "#ffffff",
+              correctLevel: QRCode.CorrectLevel.L,
+            });
+          } catch (_) {
+            qrNote.textContent =
+              "Could not generate a QR code for this URL length.";
+            qrNote.classList.remove("hidden");
+          }
+        });
+
+        // ---------- Viewer Logic ----------
+        function setRobotsContent(value) {
+          if (robotsMeta) {
+            robotsMeta.setAttribute("content", value);
+          }
+        }
+
+        function showDecodedMessage(decoded) {
+          unlockBox.classList.add("hidden");
+          unlockPasswordInput.value = "";
+          resetPasswordVisibility(unlockPasswordInput, toggleUnlockPasswordBtn);
+          currentEncryptedBytes = null;
+          viewerToolbar.classList.remove("hidden");
+          hideAlert(viewerError);
+          currentDecodedText = decoded;
+          sharedMessageContent.textContent = decoded;
+          viewerCharCount.textContent = countChars(decoded).toLocaleString();
+          viewerWordCount.textContent = countWords(decoded).toLocaleString();
+          copyTextBtn.disabled = false;
+          shareViewerBtn.disabled = false;
+          downloadTxtBtn.disabled = false;
+        }
+
+        function redirectTo404(fallbackMessage) {
+          const path = (window.location.pathname || "").replace(/\/+$/, "");
+          if (
+            path === "/404" ||
+            path === "/404.html" ||
+            path.endsWith("/404.html")
+          ) {
+            showAlert(viewerError, fallbackMessage);
+            return;
+          }
+          const target = isFileProtocol ? "./404.html" : "/404.html";
+          window.location.replace(target);
+        }
+
+        async function renderViewer(encoded, invalidRoute = false) {
+          closeShareMenu();
+          setRobotsContent("noindex, nofollow");
+          senderView.classList.add("hidden");
+          viewerView.classList.remove("hidden");
+          newNoteBtn.classList.remove("hidden");
+          hideAlert(viewerError);
+          unlockBox.classList.add("hidden");
+          unlockPasswordInput.value = "";
+          resetPasswordVisibility(unlockPasswordInput, toggleUnlockPasswordBtn);
+          viewerToolbar.classList.remove("hidden");
+          sharedMessageContent.textContent = "";
+          viewerCharCount.textContent = "0";
+          viewerWordCount.textContent = "0";
+          currentDecodedText = "";
+          currentEncryptedBytes = null;
+          copyTextBtn.disabled = true;
+          shareViewerBtn.disabled = true;
+          downloadTxtBtn.disabled = true;
+
+          if (invalidRoute || !encoded) {
+            redirectTo404(
+              "Unable to decode this URL. It contains malformed or empty URL encoding and may be truncated or not a valid NoDBMsg link.",
+            );
+            return;
+          }
+
+          try {
+            const result = await decompressPayload(encoded);
+            if (result.locked) {
+              currentEncryptedBytes = result.bytes;
+              viewerToolbar.classList.add("hidden");
+              unlockBox.classList.remove("hidden");
+              unlockPasswordInput.focus();
+              return;
+            }
+            if (!result.text.length) {
+              showAlert(
+                viewerError,
+                "This NoDBMsg URL does not contain any message text.",
+              );
+              return;
+            }
+            showDecodedMessage(result.text);
+          } catch (err) {
+            if (err && err.code === "UNSUPPORTED_BROWSER") {
+              showAlert(viewerError, err.message);
+            } else {
+              redirectTo404(
+                "Unable to decode this URL. The link may be corrupted, truncated, or not a valid NoDBMsg URL.",
+              );
+            }
+          }
+        }
+
+        unlockForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!currentEncryptedBytes) return;
+          hideAlert(viewerError);
+
+          const password = unlockPasswordInput.value;
+          if (!password.length) {
+            showAlert(viewerError, "Wrong password.");
+            unlockPasswordInput.focus();
+            return;
+          }
+
+          unlockBtn.disabled = true;
+          const originalLabel = unlockBtn.textContent;
+          unlockBtn.textContent = "Unlocking...";
+
+          try {
+            const decoded = await decryptPayloadBytes(
+              currentEncryptedBytes,
+              password,
+            );
+            if (!decoded.length) {
+              unlockBox.classList.add("hidden");
+              viewerToolbar.classList.remove("hidden");
+              showAlert(
+                viewerError,
+                "This NoDBMsg URL does not contain any message text.",
+              );
+              return;
+            }
+            showDecodedMessage(decoded);
+          } catch (err) {
+            if (err && err.code === "WRONG_PASSWORD") {
+              showAlert(viewerError, "Wrong password.");
+              unlockPasswordInput.select();
+            } else if (
+              err &&
+              (err.code === "CRYPTO_UNSUPPORTED" ||
+                err.code === "UNSUPPORTED_BROWSER")
+            ) {
+              showAlert(viewerError, err.message);
+            } else {
+              redirectTo404(
+                "Unable to decode this URL. The link may be corrupted, truncated, or not a valid NoDBMsg URL.",
+              );
+            }
+          } finally {
+            unlockBtn.disabled = false;
+            unlockBtn.textContent = originalLabel;
+          }
+        });
+
+        unlockPasswordInput.addEventListener("input", () => {
+          hideAlert(viewerError);
+        });
+
+        function renderSender() {
+          closeShareMenu();
+          currentEncryptedBytes = null;
+          unlockBox.classList.add("hidden");
+          unlockPasswordInput.value = "";
+          resetPasswordVisibility(unlockPasswordInput, toggleUnlockPasswordBtn);
+          viewerToolbar.classList.remove("hidden");
+          setRobotsContent("index, follow");
+          viewerView.classList.add("hidden");
+          senderView.classList.remove("hidden");
+          newNoteBtn.classList.add("hidden");
+        }
+
+        copyTextBtn.addEventListener("click", () => {
+          if (!currentDecodedText) return;
+          copyToClipboard(currentDecodedText, copyTextBtn, "Copy Message");
+        });
+
+        downloadTxtBtn.addEventListener("click", () => {
+          if (!currentDecodedText) return;
+          const blob = new Blob([currentDecodedText], {
+            type: "text/plain;charset=utf-8",
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "nodbmsg-message.txt";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+
+        function goHome(e) {
+          if (e) e.preventDefault();
+          if (isFileProtocol) {
+            if (!window.location.hash) {
+              renderSender();
+            } else {
+              window.location.hash = "";
+            }
+          } else {
+            window.history.pushState({}, "", "/");
+            renderSender();
+          }
+        }
+
+        homeLink.addEventListener("click", goHome);
+        newNoteBtn.addEventListener("click", goHome);
+
+        function handleRoute() {
+          const route = getRouteFromLocation();
+          if (route.error) {
+            renderViewer("", true);
+          } else if (route.value) {
+            renderViewer(route.value, false);
+          } else {
+            renderSender();
+          }
+        }
+
+        window.addEventListener("popstate", handleRoute);
+        window.addEventListener("hashchange", handleRoute);
+
+        // ---------- Initial Route ----------
+        handleRoute();
+        updateInputCounts();
+        updateLimitMeter(0, 0);
+      })();
+    </script>
+  </body>
+</html>
